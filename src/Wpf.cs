@@ -1329,7 +1329,12 @@ namespace DvbWpf
         {
             tile.Cursor = Cursors.Hand;
             tile.ToolTip = I18n.T("点击查看说明");
-            tile.MouseLeftButtonUp += delegate { DarkMessage(title, body, "确定"); };
+            tile.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs me) { me.Handled = true; };
+            tile.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs me)
+            {
+                me.Handled = true;
+                DarkMessage(title, body, "确定");
+            };
         }
 
         // ---------- 菜单（合为一张列表卡） ----------
@@ -1668,8 +1673,11 @@ namespace DvbWpf
                 Margin = new Thickness(0, 14, 0, 0), Cursor = Cursors.Hand, Child = betaGrid
             };
             HookClip(betaCard, 10);
-            betaCard.MouseLeftButtonUp += delegate
+            // 必须吞掉按下事件，否则冒泡到外壳 DragMove() 后点击不会触发
+            betaCard.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs me) { me.Handled = true; };
+            betaCard.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs me)
             {
+                me.Handled = true;
                 betaOn = !betaOn;
                 SetBetaChannel(betaOn);
                 renderBeta();
