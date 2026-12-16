@@ -1,14 +1,14 @@
 # DisableVBS
 
-关闭 / 还原 Windows 的 **VBS（基于虚拟化的安全）** 与 **内存完整性（HVCI）**，带图形界面与执行日志。
-A GUI tool to disable or restore **Virtualization-Based Security (VBS)** and **HVCI** on Windows.
+关闭 / 还原 Windows 的 **VBS（基于虚拟化的安全）**、**HVCI（内存完整性）** 与相关 Hyper-V 启动配置，并提供图形界面、执行日志、注册表备份和操作历史。
+
+A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**, **Memory Integrity (HVCI)** and related Hyper-V boot settings.
 
 [![Release](https://img.shields.io/github/v/release/HOSHINO61/DisableVBS?include_prereleases&label=release)](https://github.com/HOSHINO61/DisableVBS/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)](https://github.com/HOSHINO61/DisableVBS)
 
-> ⚠️ **本版本为测试版，不代表最终品质。**
-> This is a **beta build**. Use at your own risk.
+> ⚠️ 当前 `1.0.2 Beta` 是测试版本，会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
 
 [中文说明](#中文) · [English](#english)
 
@@ -16,34 +16,86 @@ A GUI tool to disable or restore **Virtualization-Based Security (VBS)** and **H
 
 ## 中文
 
+### 下载
+
+- **1.0.2 Beta 预发布版**：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
+- 所有版本与正式版：[Releases 页面](https://github.com/HOSHINO61/DisableVBS/releases)
+
+`1.0.2-Beta` 的 SHA256：
+
+```text
+A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
+```
+
+程序未做代码签名，首次运行时 Windows 可能显示 SmartScreen 提示。
+
 ### 这是什么
 
-一个单文件 Windows 桌面工具，用来关闭或还原 VBS / HVCI / Hyper-V 相关启动配置。适用于：
+一个单文件 Windows 桌面工具，用来关闭或还原 VBS / HVCI / Hyper-V 相关启动配置，适用于：
 
-- 需要运行 VMware 等虚拟机，但 VBS 占用 / 冲突
-- 系统安全策略自动把已关闭的 VBS 又打开
-- 想看清楚每一步到底执行了什么、返回码是什么
+- 需要运行 VMware、夜神模拟器等软件，但 VBS 或 Hyper-V 占用虚拟化资源；
+- 系统安全策略在重启后自动重新打开已关闭的 VBS；
+- 希望看清每一步执行了什么、返回码是多少、失败日志在哪里；
+- 需要单独切换 HVCI，而不是一次性修改全部虚拟化安全设置。
 
-### 为什么要做
+### 为什么不能只点一个开关
 
-Windows 10/11 上关闭 VBS 不只是改一个开关。它涉及可选功能（dism）、启动配置（bcdedit）、注册表策略，以及一次 SecConfig 引导项配置。手工做容易漏步骤，而漏掉关键一项会导致「关掉了但重启后又被打开」。
+在 Windows 10/11 上关闭 VBS 不只是修改一个开关。完整流程可能涉及：
 
-本工具把这些步骤固定下来，并且**把每一步的返回码显示出来**，失败时写日志。
+- Windows 可选功能（DISM）；
+- 启动配置（BCD）；
+- DeviceGuard / HVCI 注册表策略；
+- SecConfig 引导项；
+- Hyper-V 相关启动类型。
 
-### 功能
+漏掉其中某一项，可能出现“当前显示已关闭，但重启后又被系统策略打开”的情况。本工具把这些步骤固定下来，并显示每一步的返回码和日志。
+
+### 功能菜单
 
 | 菜单 | 作用 |
 |---|---|
-| 1 | 关闭 VBS 和 HVCI（可选功能 + 注册表 + 启动配置 + SecConfig） |
-| 2 | 还原 VBS 和 HVCI |
-| 3 | 打开系统配置（dxdiag），只读 |
-| 4 | 打开 Windows 安全中心 · 内核隔离，只读 |
-| 5 | 为家庭版安装 Hyper-V 组件（装完必须重启） |
+| 1 | 关闭 VBS 和 HVCI，执行可选功能、注册表、启动配置和 SecConfig 相关流程 |
+| 2 | 还原 VBS 和 HVCI 设置 |
+| 3 | 打开 `dxdiag` 系统信息工具，只读操作 |
+| 4 | HVCI 设置：可单独关闭 HVCI、单独开启 HVCI，或打开 Windows 安全中心 |
+| 5 | 仅建议家庭版使用：从系统组件包安装 Hyper-V；非家庭版会显示高风险二次确认 |
 | 0 | 退出 |
 
-界面底部会显示四项实时状态：VBS、HVCI、Hypervisor 启动类型、Hyper-V 功能。
+主界面还会显示四项状态：
 
-### 界面
+- VBS；
+- HVCI / 内存完整性；
+- Hypervisor 启动类型；
+- Hyper-V 功能状态。
+
+点击任意状态卡片，可以查看该项的通俗解释和关闭后的影响。
+
+### 1.0.2 Beta 更新内容
+
+**安全与还原**
+
+- 执行关闭、还原或 HVCI 切换前，自动导出 DeviceGuard 注册表项，备份文件名为 `DvbBackup_时间戳.reg`。
+- 关闭流程增加系统还原点提示、系统保护状态判断和系统保护设置入口。
+- 菜单 5 自动识别家庭版与非家庭版；在 Pro / 工作站等非家庭版上执行前会进行高风险二次确认。
+- 缺少管理员权限或 UAC 权限被剥离时，显示明确提示并退出。
+
+**诊断与反馈**
+
+- 反馈信息可一键复制版本、系统版本、VBS/HVCI/Hypervisor/Hyper-V 状态、失败原因和最近日志。
+- 关于页支持查看、复制和另存运行日志；新日志统一使用 UTF-8 写入，并兼容读取旧 GBK 日志。
+- 状态区支持手动刷新，检测过程中防止重复点击。
+- 检查更新失败时区分超时、连接失败、GitHub 服务异常等情况，并允许点击重试。
+- 本地保存最近 10 条操作历史，可在关于页查看。
+
+**界面与更新**
+
+- 菜单 4 支持单独关闭或开启 HVCI，不必同时修改完整 VBS 配置。
+- 状态卡片支持点击查看说明。
+- 自动记住窗口位置；如果保存的位置已离开当前屏幕，会回退到默认居中位置。
+- 关于页新增 **Beta 更新通道**：关闭时只检查正式版，开启后才会检查 GitHub 预发布版本。
+- 修复自定义卡片点击事件被窗口拖动逻辑吞掉的问题。
+
+### 界面截图
 
 | 主界面 | 执行中 |
 |---|---|
@@ -53,100 +105,128 @@ Windows 10/11 上关闭 VBS 不只是改一个开关。它涉及可选功能（d
 |---|---|
 | ![完成](docs/screenshots/done.png) | ![重启](docs/screenshots/rebooting.png) |
 
+> 上述截图来自较早版本，核心操作流程保持一致；1.0.2 Beta 新增的日志、历史、Beta 通道和 HVCI 选项以实际界面为准。
+
 ### 已验证环境
+
+早期版本曾在以下环境完成关闭、还原和二次重启观察：
 
 | 系统 | 菜单 1（关闭） | 菜单 2（还原） |
 |---|---|---|
 | Windows 11 26H2 家庭版 26300.9550 | ✅ 含二次重启不复燃 | ✅ |
 
-其他版本尚未逐一验证。**欢迎提 Issue 报告你的系统版本与结果。**
+`1.0.2 Beta` 已完成编译和主要界面流程检查。由于系统级操作与 Windows 版本、OEM 策略和当前补丁状态有关，其他版本的实际结果仍欢迎通过 Issue 反馈。
 
-### 版本沿革
+### 使用步骤
 
-本项目的早期版本是一个命令行 `.bat` 脚本，通过网络分发加密后的 exe。它验证了这套操作序列在多种 Windows 版本上的可行性，但也带来两个问题：
+1. **先创建系统还原点**：`Win + S` 搜索“创建还原点”，选择系统盘并创建还原点。
+2. 从 Releases 下载 `DisableVBS_1.0.2-Beta.exe`。
+3. 右键以管理员身份运行，或接受启动时的 UAC 提权提示。
+4. 根据界面菜单选择操作；执行前阅读确认窗口中的风险提示。
+5. 完成后按提示重启。
+6. 如果重启时出现黑底白字的英文 SecConfig 界面，连续按 `F3` 走完剩余流程，不要强制断电。
+7. 进入桌面后建议再普通重启一次，确认系统能正常进入。
+8. 可运行 `msinfo32`，查看“基于虚拟化的安全性”状态。
 
-1. **用户无法核验内容** —— 加密壳使得任何外部审计都不可能，唯一背书只能是「发布者说它跑过」
-2. **界面受限** —— 控制台能表达的东西很有限，进度、失败原因、日志都只能靠一行行滚动的文字
+### 日志、备份和设置保存在哪里
 
-`v1.0.0-Beta` 是**独立重写**：图形界面 + 完全开源的 C# 实现，构建只需要系统自带的 `csc.exe`。
+- **运行日志**：程序所在目录下的 `DisableVBS_日志.txt`；在关于页另存时默认使用 `DisableVBS_log.txt`。
+- **注册表备份**：执行修改前会在程序目录生成 `DvbBackup_yyyyMMdd-HHmmss.reg`，需要时可双击导入。
+- **用户设置**：保存在当前用户注册表 `HKCU\Software\DisableVBS`，包括语言、窗口位置、Beta 通道和最近操作历史。
+- 操作历史最多保留最近 10 条，不包含完整日志正文。
 
-旧的命令行版本（[Gitee: HOSHINO6/DisableVBS](https://gitee.com/HOSHINO6/DisableVBS)）**已停止维护**，仅作为历史版本保留。
+### 从源码构建
 
-> 保留了原版的全部系统操作序列与返回码判定逻辑，逐条对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
-
-### 已知限制
-
-- 重启是必需的，工具会提示并可以代你重启（带 3 秒倒计时，可取消）
-- 执行前会检测「待处理变更」，若有未重启完成的系统变更会阻止继续执行
-- 大版本更新后 VBS 状态是否保持，尚未验证
-- 菜单 5 在非家庭版上可能导致无法进入系统 —— 请先备份
-
-### 使用
-
-1. **先创建系统还原点**：`Win + S` 搜「创建还原点」→ 选中系统盘 → 「创建」→ 起名（如 `关闭VBS前`）
-2. 下载 Releases 中的 `DisableVBS_v1.0.0-Beta.exe`
-3. 双击运行，接受 UAC 提权提示（本工具必须管理员权限）
-4. 按菜单选择操作
-5. 完成后按提示重启。重启时若出现**黑底白字的英文界面**，连续按 `F3` 走完流程
-6. 进入桌面后**再做一次普通重启**，确认能正常进系统
-7. 运行 `msinfo32`，确认「基于虚拟化的安全性」为 **未启用**
-
-> 重启过程中若出现黑底白字的英文界面，请连续按 `F3` 走完剩余流程。
-
-### 构建
-
-不需要安装 .NET SDK 或 Visual Studio，系统自带的 `csc.exe` 即可：
+不需要安装完整 .NET SDK 或 Visual Studio，使用 Windows 自带的 `csc.exe` 即可：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2-Beta.exe
 ```
 
-产物为 `DisableVBS_v1.0.0-Beta.exe`，依赖 .NET Framework 4.8（Windows 10 1809+ / Windows 11 自带）。
+运行依赖：
+
+- Windows 10 1809+ / Windows 11；
+- .NET Framework 4.8（较新的 Windows 自带）；
+- 管理员权限。
+
+如果不传 `-Out`，构建脚本会使用自己的默认文件名；若目标 exe 正在运行，脚本会自动输出为带 `_2`、`_3` 后缀的新文件。
 
 ### 安全说明
 
-这个工具会：
+本工具可能会：
 
-- 修改 `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` 下的策略值
-- 修改启动配置（`bcdedit`），添加一个 SecConfig 引导项
-- 启用 / 禁用 Windows 可选功能（`dism`）
-- 修改 `X:`（EFI 分区）中的 `SecConfig.efi`
+- 修改 `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` 及其子项；
+- 通过 `bcdedit` 修改启动配置并添加 SecConfig 引导项；
+- 通过 DISM 启用或禁用 Windows 可选功能；
+- 访问或更新 EFI 系统分区中的 SecConfig 文件。
 
-源码全部公开，可自行审计与编译。**建议在操作前创建系统还原点。**
+所有源码均在本仓库公开，可自行审计、编译。即使工具会尝试导出注册表备份，也不能替代系统还原点或完整备份。
 
 ### 如何还原
 
-以管理员身份运行，选菜单 `2` —— 还原 VBS 和 HVCI，然后重启。
-也可直接用系统还原点还原。
+- 以管理员身份运行，选择菜单 `2` 还原 VBS 和 HVCI，然后重启。
+- 如果修改前创建了系统还原点，也可以直接通过系统还原恢复。
+- 若生成了 `DvbBackup_时间戳.reg`，可双击导入对应注册表备份后再重启；它不能替代 BCD、DISM 和引导文件层面的还原。
 
 ### 常见问题
 
-**杀软报毒？** 本版本完全开源、未加壳，理论上不应触发误报。若仍被拦截，可以用仓库里的 `build.ps1` 自行编译。
+**杀软报毒？**
 
-**关闭后 PIN 要重设？** 这个属于系统设定。请您务必在运行前确保「设置 → 账户 → 登录选项」里确认有可用的密码登录方式，并关闭 Windows Hello。
+程序未加壳且源码公开。若被拦截，可以审查源码后使用 `build.ps1` 自行编译。
 
-**日志里有几项「未成功」？** 若是 Hyper-V / IsolatedUserMode 相关那几项，属于家庭版的预期内现象，忽略即可。
+**关闭后 PIN 或 Windows Hello 异常？**
 
-**重启后进了「自动修复 / WinRE」界面？** 在命令提示符里执行 `bcdedit /set hypervisorlaunchtype off`，然后重启；或走系统还原点还原。
+部分系统会在安全策略变化后要求重新配置登录方式。操作前请确认仍有可用密码登录方式，并按需关闭 Windows Hello。
 
-**关了 VBS 会不安全？** 是的，内存完整性用于阻止恶意驱动。正因为如此，本工具支持随时还原 —— 不用虚拟机时可以选菜单 `2` 还原回去。
+**日志里有几项“未成功”？**
+
+如果是 Hyper-V、IsolatedUserMode 等家庭版不存在的组件或注册表项，可能属于预期现象。请结合日志中的具体项目判断，并通过 Issue 反馈完整日志。
+
+**重启后进入自动修复或 WinRE？**
+
+可在恢复环境的命令提示符中尝试：
+
+```bat
+bcdedit /set hypervisorlaunchtype auto
+```
+
+然后重启；也可以使用之前创建的系统还原点恢复。非家庭版不要随意执行菜单 5。
+
+**关闭 VBS 后是否会降低安全性？**
+
+会减少一层基于虚拟化的内核隔离保护。HVCI 用于阻止部分恶意或未签名驱动进入内核。不需要运行冲突软件时，可使用菜单 2 或菜单 4 重新开启。
+
+**Beta 通道为什么收不到预发布版？**
+
+Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** 后才会检查 `prerelease` 版本；稳定通道会跳过预发布 Release。
+
+### 版本沿革
+
+项目早期是一个命令行 `.bat` 脚本，后来曾通过网络分发加密 exe。旧流程验证了多种 Windows 版本上的操作序列，但存在两个问题：
+
+1. 加密壳使外部无法审计具体执行内容；
+2. 控制台界面难以清晰展示状态、返回码、日志和恢复入口。
+
+`v1.0.0-Beta` 开始改为完全开源的 C# / WPF 图形界面。`1.0.2 Beta` 在此基础上补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道。
+
+旧命令行版本（[Gitee: HOSHINO6/DisableVBS](https://gitee.com/HOSHINO6/DisableVBS)）已停止维护，仅作为历史版本保留。原版 bat 到 C# 的步骤对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
 
 ### 特别鸣谢
 
-- [kanren3](https://kanren3.github.io/posts/vbs-disable-failure-reason) —— 《浅谈 | Windows VBS 无法禁用的原因》一文中对 `winload.efi` 的逆向分析，是理解「为什么 `bcdedit /set hypervisorlaunchtype off` 会被忽略」的关键依据
-- [夜神模拟器](https://www.yeshen.com) —— 本工具的起点
-- [哔哩哔哩 @独醉科技](https://space.bilibili.com/1486110082)
-- 以及所有反馈问题、帮忙测试的朋友
+- [kanren3](https://kanren3.github.io/posts/vbs-disable-failure-reason) —— 《浅谈 | Windows VBS 无法禁用的原因》中对 `winload.efi` 的逆向分析；
+- [夜神模拟器](https://www.yeshen.com) —— 本工具最初要解决的场景；
+- [哔哩哔哩 @独醉科技](https://space.bilibili.com/1486110082)；
+- 所有提交 Issue、反馈日志和帮忙测试的朋友。
 
 ### 访问作者网站
 
-[点击此处](https://mybailu.cn/)
+[https://mybailu.cn/](https://mybailu.cn/)
 
 ### 免责声明
 
-本工具会修改系统启动配置与安全设置。尽管发布前已多次测试，作者仍不对由此造成的任何系统异常或数据丢失负责。**请务必先创建系统还原点。**
+本工具会修改系统启动配置、可选功能与安全设置。尽管发布前进行了检查，作者仍不对由此造成的系统异常、数据丢失或无法启动负责。**请务必先创建系统还原点，并在理解操作影响后使用。**
 
-### 反馈问题时，请带上系统版本号（`winver`），谢谢
+反馈问题时请附上 `winver` 中的系统版本、界面状态和运行日志，或直接使用程序内的诊断信息复制功能。
 
 ### 许可
 
@@ -156,12 +236,58 @@ MIT License，见 [LICENSE](LICENSE)。
 
 ## English
 
-**DisableVBS** turns Virtualization-Based Security (VBS) and HVCI off — or back on — on Windows 10/11, through a small WinForms/WPF-style GUI that shows every command's exit code.
+DisableVBS is a WPF GUI for turning Windows VBS and Memory Integrity (HVCI) off or back on. It also exposes Hyper-V installation, read-only diagnostics, HVCI-only switching, registry backup, logs and local operation history.
 
-- **Why**: disabling VBS touches optional features, boot configuration, registry policy and a SecConfig boot entry. Miss one and Windows quietly re-enables it after the next reboot. This tool keeps the sequence fixed and shows you what each step returned.
-- **Verified**: Windows 11 26H2 Home (26300.9550) — disable and restore both pass, including a second reboot check.
-- **Requires**: Windows 10 1809+ / Windows 11, .NET Framework 4.8 (built in), administrator rights.
-- **Build**: no SDK needed — `powershell -ExecutionPolicy Bypass -File .\build.ps1`, using the in-box `csc.exe`.
-- **Warning**: this tool modifies registry, BCD, optional features and the EFI partition. Create a restore point first. This is a beta build.
+### Download
 
-MIT licensed.
+- **1.0.2 Beta prerelease**: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
+- [All releases](https://github.com/HOSHINO61/DisableVBS/releases)
+
+SHA256:
+
+```text
+A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
+```
+
+The executable is not code-signed, so Windows may show a SmartScreen prompt on first run.
+
+### Highlights in 1.0.2 Beta
+
+- Export the DeviceGuard registry key before disable/restore/HVCI operations.
+- Restore-point guidance and a shortcut to Windows system protection settings.
+- Detect Home and non-Home editions; require an additional high-risk confirmation before the Hyper-V package action on Pro/Workstation editions.
+- Copy diagnostics including version, OS, VBS/HVCI/Hypervisor/Hyper-V state, failure reason and recent log.
+- View, copy and save logs from the About page; new logs are written as UTF-8.
+- Manually refresh status and retry failed update checks with clearer network errors.
+- Keep the last 10 operations locally.
+- Turn HVCI off or on without changing the full VBS configuration.
+- Click status tiles for plain-language explanations.
+- Remember window position and add an opt-in Beta update channel.
+- Fix custom cards whose click could be swallowed by window drag handling.
+
+### Requirements
+
+- Windows 10 1809+ or Windows 11.
+- .NET Framework 4.8, which is included with recent Windows versions.
+- Administrator rights.
+- A system restore point before changing boot or security settings.
+
+### Build
+
+No full .NET SDK or Visual Studio is required:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2-Beta.exe
+```
+
+If the output executable is running, the build script writes to a `_2` or `_3` suffixed file instead.
+
+### Safety
+
+The tool modifies DeviceGuard policy, BCD boot configuration, Windows optional features and EFI/SecConfig boot files. A registry export is only an additional safeguard and does not replace a restore point or full backup.
+
+To restore, run the tool as administrator and choose menu item `2`, use a system restore point, or import the generated `DvbBackup_<timestamp>.reg` where appropriate. A reboot is required. If the SecConfig screen appears during reboot, follow the on-screen instructions (typically pressing `F3`) and do not force power off.
+
+### License
+
+MIT licensed. See [LICENSE](LICENSE).
