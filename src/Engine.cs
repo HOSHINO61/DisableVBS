@@ -76,15 +76,47 @@ namespace DvbWpf
             catch { return ""; }
         }
 
+        public static string LogPath
+        {
+            get
+            {
+                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DisableVBS_\u65e5\u5fd7.txt");
+            }
+        }
+
+        // 读取日志：新版 UTF-8（带 BOM），旧版是 GBK(936)，按 BOM/严格 UTF-8 探测后回退 936
+        public static string ReadLog()
+        {
+            try
+            {
+                string path = LogPath;
+                if (!File.Exists(path)) return "";
+                byte[] bytes = File.ReadAllBytes(path);
+                if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
+                    return new UTF8Encoding(true).GetString(bytes);
+                try
+                {
+                    var strict = new UTF8Encoding(false, true);
+                    return strict.GetString(bytes);
+                }
+                catch (DecoderFallbackException)
+                {
+                    return Encoding.GetEncoding(936).GetString(bytes);
+                }
+            }
+            catch { return ""; }
+        }
+
         public static void AppendLog(string kind, string detail)
         {
             try
             {
-                string dir = AppDomain.CurrentDomain.BaseDirectory;
-                string path = Path.Combine(dir, "DisableVBS_\u65e5\u5fd7.txt");
+                string path = LogPath;
                 string line = DateTime.Now.ToString("yyyy/MM/dd dddd HH:mm:ss.ff") + "  " + kind + ": " + detail
                             + Environment.NewLine;
-                File.AppendAllText(path, line, Encoding.GetEncoding(936));
+                // 统一转成 UTF-8（带 BOM）整体重写，避免旧 GBK 文件直接追加 UTF-8 造成混编码乱码
+                string old = ReadLog();
+                File.WriteAllText(path, old + line, new UTF8Encoding(true));
             }
             catch { }
         }
@@ -177,7 +209,7 @@ namespace DvbWpf
             fails = "";
             try
             {
-                if (code == "1" || code == "2")
+                if (code == "1" || code == "2" || code == "6" || code == "7")
                 {
                     string bak = Sys.BackupDeviceGuard(OnLog);
                     if (bak.Length > 0) OnLog("[备份] DeviceGuard 注册表已导出：" + bak);
@@ -186,6 +218,8 @@ namespace DvbWpf
                 if (code == "1") Disable();
                 else if (code == "2") Restore();
                 else if (code == "5") InstallHv();
+                else if (code == "6") HvciOnly(false);
+                else if (code == "7") HvciOnly(true);
             }
             catch (Exception ex)
             {
@@ -290,6 +324,20 @@ namespace DvbWpf
             Sys.Run("bcdedit.exe", "/set hypervisorlaunchtype auto", OnLog);
 
             if (fails.Length > 0) Sys.AppendLog("\u8fd8\u539f\u65f6\u672a\u6210\u529f", fails);
+        }
+
+        // 只切换内存完整性（HVCI）这一个策略，不动 VBS 总开关、BCD 和可选功能
+        void HvciOnly(bool enable)
+        {
+            OnStep(0);
+            int v = enable ? 1 : 0;
+            string action = enable ? "启用" : "禁用";
+            OnLog((enable ? "[1/1] 正在启用 HVCI（内存完整性）……" : "[1/1] 正在关闭 HVCI（内存完整性）……"));
+            int rc = Sys.Run("reg.exe",
+                "add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity\" /v Enabled /t REG_DWORD /d " + v + " /f",
+                OnLog);
+            Classify(rc, "HypervisorEnforcedCodeIntegrity", action);
+            OnLog("完成，重启后生效。");
         }
 
         void InstallHv()

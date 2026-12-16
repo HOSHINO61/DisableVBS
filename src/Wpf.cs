@@ -108,25 +108,43 @@ namespace DvbWpf
         public static bool Hant = false;
 
         public const string NoteZh =
-            "感谢您使用此工具。\n\n"
-          + "本次更新重做了界面外观，并对启动速度与页面切换做了适配优化，同时新增了语言切换等若干功能：\n\n"
-          + "· 界面改为深色半透明浮层，圆角卡片、投影与细描边统一\n"
-          + "· 新增 简体中文 / 繁體中文 / English 三语切换，选择会被记住\n"
-          + "· 冷启动时状态区显示「正在读取…」，检测改为后台异步执行，不再阻塞窗口\n"
-          + "· 阴影与渲染优化，提高切换语言、翻页时的加载速度\n"
-          + "· 英文/繁体环境下遗漏的动态状态文案已补齐翻译\n\n"
+            "1.0.2 Beta 测试版更新：\n\n"
+          + "安全与还原：\n"
+          + "· 执行关闭/还原前自动导出 DeviceGuard 注册表备份\n"
+          + "· 关闭流程增加系统还原点引导与「创建还原点」入口\n"
+          + "· 菜单 5 会识别家庭版/非家庭版，非家庭版给出更明确的风险提示\n"
+          + "· 缺少管理员权限时给出明确提示\n\n"
+          + "诊断与反馈：\n"
+          + "· 反馈问题时一键复制版本、系统、四项状态、失败原因和最近日志\n"
+          + "· 关于页可直接查看、复制和另存运行日志，日志改为 UTF-8 编码\n"
+          + "· 状态区支持手动刷新；检查更新失败可点击重试并区分网络错误\n"
+          + "· 新增最近 10 条操作历史记录\n\n"
+          + "操作与界面：\n"
+          + "· 菜单 4 支持单独关闭/开启 HVCI（内存完整性），不再只能跳转设置页\n"
+          + "· 点击状态卡片可查看各项含义与影响\n"
+          + "· 自动记住窗口位置\n"
+          + "· 新增 Beta 更新通道开关，稳定通道不会收到预发布版本\n\n"
           + "若要了解完整更新内容，请前往 https://github.com/HOSHINO61/DisableVBS\n\n"
           + "若您在使用中遇到任何问题，请前往\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "根据操作提示进行有效反馈。我们会尽快处理您遇到的问题。";
 
         public const string NoteEn =
-            "Thank you for using this tool.\n\n"
-          + "This update rebuilds the interface, tunes startup and page switching, and adds a few features:\n\n"
-          + "· Dark translucent shell with rounded cards, shadow and hairline borders unified\n"
-          + "· Simplified Chinese / Traditional Chinese / English, and your choice is remembered\n"
-          + "· Status tiles show \"Loading...\" on cold start; detection runs in the background and never blocks the window\n"
-          + "· Shadow and rendering tuned, so switching language or changing pages is faster\n"
-          + "· Dynamic status strings left untranslated in English / Traditional are covered now\n\n"
+            "1.0.2 Beta update:\n\n"
+          + "Safety and restore:\n"
+          + "· Export a DeviceGuard registry backup before disable/restore operations\n"
+          + "· Restore-point guidance and a shortcut to create one in the disable flow\n"
+          + "· Menu 5 detects Home/non-Home editions and warns more clearly on non-Home systems\n"
+          + "· Show a clear message when administrator rights are missing\n\n"
+          + "Diagnostics and feedback:\n"
+          + "· Report button copies version, OS, four status values, failure reason and recent log\n"
+          + "· View, copy and save the run log from About; logs now use UTF-8\n"
+          + "· Manual status refresh; failed update checks can be retried with clearer network errors\n"
+          + "· Keep the last 10 operations in a local history\n\n"
+          + "Actions and UI:\n"
+          + "· Menu 4 can turn HVCI (Memory Integrity) off/on alone instead of only opening Settings\n"
+          + "· Click a status tile to learn what it means and its impact\n"
+          + "· Remember the window position\n"
+          + "· Add a Beta update channel switch; the stable channel ignores prereleases\n\n"
           + "For the full changelog, see https://github.com/HOSHINO61/DisableVBS\n\n"
           + "If you run into any problem, report it at\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "and follow the instructions there. We will get back to you as soon as possible.";
@@ -191,6 +209,52 @@ namespace DvbWpf
             Exact["（非家庭版），通常自带 Hyper-V，本项不需要执行。"] = " (non-Home edition). Hyper-V is usually included; this item is not needed.";
             Exact["复制版本、系统信息、状态与最近运行记录到剪贴板"] = "Version, system info, status and recent log are copied to the clipboard";
             Rule("当前系统：", "Current edition: ");
+
+            // 新增：日志 / 历史 / 刷新 / HVCI 独立开关 / 状态说明 / 更新重试
+            Exact["刷新"] = "Refresh";
+            Exact["查看日志"] = "View log";
+            Exact["操作历史"] = "History";
+            Exact["复制全部"] = "Copy all";
+            Exact["另存为"] = "Save as";
+            Exact["已复制到剪贴板"] = "Copied to clipboard";
+            Exact["日志已另存"] = "Log saved";
+            Exact["暂无操作记录"] = "No operations recorded yet.";
+            Exact["运行日志"] = "Run log";
+            Exact["操作历史记录（最近 10 条）"] = "Operation history (last 10)";
+            Exact["成功"] = "OK";
+            Exact["失败"] = "Failed";
+
+            Exact["内存完整性（HVCI）"] = "Memory Integrity (HVCI)";
+            Exact["内存完整性是 Windows 的内核级代码完整性保护。你可以只切换这一项，而不改动 VBS 总开关、启动配置和 Hyper-V 功能，完成后需要重启。"] =
+                "Memory Integrity is Windows' kernel-level code integrity protection. You can toggle just this item without changing the main VBS switch, boot configuration or Hyper-V features. A reboot is required.";
+            Exact["关闭 HVCI（仅内存完整性）"] = "Turn off HVCI only";
+            Exact["开启 HVCI（仅内存完整性）"] = "Turn on HVCI only";
+            Exact["打开 Windows 安全中心"] = "Open Windows Security";
+            Exact["关闭内存完整性后，恶意或有问题的驱动更容易进入内核。\n\n本操作只修改 HVCI 策略，不影响其他 VBS 设置，重启后生效。\n\n确定继续吗？"] =
+                "With Memory Integrity off, malicious or faulty drivers have an easier path into the kernel.\n\nThis only changes the HVCI policy and leaves other VBS settings untouched. It takes effect after a reboot.\n\nContinue?";
+            Exact["开启内存完整性可以提升内核安全，重启后生效。\n\n确定继续吗？"] =
+                "Turning Memory Integrity on improves kernel security and takes effect after a reboot.\n\nContinue?";
+            Exact["正在关闭内存完整性（HVCI）……"] = "Turning off Memory Integrity (HVCI)...";
+            Exact["正在开启内存完整性（HVCI）……"] = "Turning on Memory Integrity (HVCI)...";
+
+            Exact["VBS（基于虚拟化的安全）依靠硬件虚拟化隔离敏感系统区域，比如登录凭据和代码完整性校验。关闭它会降低这层隔离保护，但能解决部分模拟器、虚拟机与 Hyper-V 的冲突。"] =
+                "VBS uses hardware virtualization to isolate sensitive system areas such as credentials and code integrity checks. Turning it off removes this isolation layer but can resolve conflicts between some emulators/VMs and Hyper-V.";
+            Exact["HVCI（内存完整性）会在内核里校验驱动和代码是否合法。它是 VBS 的一部分；关闭后旧驱动、模拟器相关驱动更容易加载，但内核面对恶意驱动时的防护会减弱。"] =
+                "HVCI verifies that kernel drivers and code are valid. It is part of VBS; turning it off lets older or emulator-related drivers load more easily, but weakens protection against malicious drivers.";
+            Exact["Hypervisor 启动类型决定开机时是否加载 Windows 的虚拟机监控程序（hypervisor）。设为 Off 后，依赖它的 Hyper-V、VBS 都不会在本次启动中运行；设为 Auto 则恢复默认加载。"] =
+                "The hypervisor launch type decides whether Windows loads its hypervisor at boot. Off means Hyper-V and VBS that depend on it do not run this session; Auto restores the default.";
+            Exact["Hyper-V 功能是 Windows 自带的虚拟机组件。未启用表示系统没有安装/开启这套功能；它和 VBS 不是同一个开关，但开启后可能占用虚拟化资源。"] =
+                "The Hyper-V feature is the built-in virtual machine component. Not enabled means it is not installed/turned on. It is separate from VBS, but once enabled it may occupy virtualization resources.";
+
+            Exact["连接超时或网络不可达，点击重试"] = "Connection timed out or unreachable. Click to retry.";
+            Exact["GitHub 服务返回错误，点击重试"] = "GitHub returned a server error. Click to retry.";
+            Exact["检查失败，点击重试"] = "Check failed. Click to retry.";
+            Exact["操作记录保存失败"] = "Could not save history";
+            Exact["点击查看说明"] = "Click for details";
+            Exact["Beta 更新通道"] = "Beta update channel";
+            Exact["接收 Beta 预发布版本；关闭后只检查正式版"] = "Receive Beta prereleases; when off, only stable releases are checked";
+            Exact["开"] = "On";
+            Exact["关"] = "Off";
 
             Exact["正在执行，请稍候（通常需要 1-10分钟）……"] = "Running, please wait (usually 1-10 minutes)...";
             Exact["正在还原，请稍候……"] = "Restoring, please wait...";
@@ -285,7 +349,12 @@ namespace DvbWpf
             new string[] { "界面", "介面" },
             new string[] { "账户", "帳戶" },
             new string[] { "登录", "登入" },
-            new string[] { "设置", "設定" }
+            new string[] { "设置", "設定" },
+            new string[] { "复制", "複製" },
+            new string[] { "日志", "日誌" },
+            new string[] { "刷新", "重新整理" },
+            new string[] { "历史", "紀錄" },
+            new string[] { "剪贴板", "剪貼簿" }
         };
 
         static void LoadHantMap()
@@ -500,8 +569,11 @@ namespace DvbWpf
         bool rebuildMode;
         bool lastFail;
         bool runStarted;
+        string lastRunCode;
         bool menuLive;
         public TextBlock aboutStatus;
+        string aboutUrl;
+        bool aboutRetry;
         bool detectStarted;
         string stVbs, stHvci, stHvl, stHv;
         readonly List<string> diagLog = new List<string>();
@@ -519,7 +591,54 @@ namespace DvbWpf
             tm.Tick += OnTick;
             if (!Simulate) I18n.Load();   // 演示模式固定中文
             KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape && rebootTimer != null) CancelReboot(); };
+            RestoreWindowPos();
+            Closed += SaveWindowPos;
             ShowMenu();
+        }
+
+        // ---------- 记住窗口位置（只存 Left/Top；高度随页面内容自适应） ----------
+        void RestoreWindowPos()
+        {
+            if (Simulate) return;
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\DisableVBS"))
+                {
+                    if (k == null) return;
+                    object xl = k.GetValue("WinLeft"), yt = k.GetValue("WinTop");
+                    if (!(xl is int) || !(yt is int)) return;
+                    double l = (int)xl, t = (int)yt, w = Width;
+                    double vsL = SystemParameters.VirtualScreenLeft, vsT = SystemParameters.VirtualScreenTop;
+                    double vsR = vsL + SystemParameters.VirtualScreenWidth;
+                    double vsB = vsT + SystemParameters.VirtualScreenHeight;
+                    // 至少留一条可拖动的标题栏在屏幕内，避免换显示器后窗口跑到屏外
+                    if (l + 120 > vsL && l + w - 120 < vsR && t + 40 > vsT && t < vsB - 40)
+                    {
+                        WindowStartupLocation = WindowStartupLocation.Manual;
+                        Left = l; Top = t;
+                    }
+                }
+            }
+            catch { }
+        }
+
+        void SaveWindowPos(object sender, EventArgs e)
+        {
+            if (Simulate) return;
+            try
+            {
+                if (WindowState == WindowState.Minimized) return;
+                if (double.IsNaN(Left) || double.IsInfinity(Left) || double.IsNaN(Top) || double.IsInfinity(Top)) return;
+                using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\DisableVBS"))
+                {
+                    if (k != null)
+                    {
+                        k.SetValue("WinLeft", (int)Math.Round(Left));
+                        k.SetValue("WinTop", (int)Math.Round(Top));
+                    }
+                }
+            }
+            catch { }
         }
 
         // ---------- 圆角外壳（分层窗口 + 投影 + 圆角裁切） ----------
@@ -1044,7 +1163,7 @@ namespace DvbWpf
             return whenOff;
         }
 
-        UIElement SectionLabel(string text)
+        StackPanel SectionLabel(string text)
         {
             var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
             sp.Children.Add(new Border
@@ -1057,6 +1176,30 @@ namespace DvbWpf
             });
             sp.Children.Add(T(text, 12, Th.Muted, true));
             return sp;
+        }
+
+        // 状态区标题 + 右侧手动刷新
+        UIElement StatusHeader()
+        {
+            var g = new Grid { Margin = new Thickness(0, 0, 0, 12) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var label = SectionLabel("当前系统状态");
+            label.Margin = new Thickness(0);
+            Grid.SetColumn(label, 0);
+            g.Children.Add(label);
+
+            var refresh = ActionBtn("刷新", false, delegate
+            {
+                if (!Simulate && detectStarted && stVbs == null) return;   // 正在读，避免重复起线程
+                stVbs = stHvci = stHvl = stHv = null;
+                detectStarted = false;
+                ShowMenu();
+            }, 76);
+            refresh.Height = 26;
+            refresh.VerticalAlignment = VerticalAlignment.Center;
+            Grid.SetColumn(refresh, 1);
+            g.Children.Add(refresh);
+            return g;
         }
 
         // ---------- 状态瓷砖（2×2） ----------
@@ -1167,9 +1310,26 @@ namespace DvbWpf
             var t4 = StatusTile("Hyper-V 功能", hv, c4);
             t4.Margin = new Thickness(7, 7, 0, 0);
 
+            AttachTileHelp(t1, "VBS（基于虚拟化的安全）",
+                "VBS（基于虚拟化的安全）依靠硬件虚拟化隔离敏感系统区域，比如登录凭据和代码完整性校验。关闭它会降低这层隔离保护，但能解决部分模拟器、虚拟机与 Hyper-V 的冲突。");
+            AttachTileHelp(t2, "HVCI（内存完整性）",
+                "HVCI（内存完整性）会在内核里校验驱动和代码是否合法。它是 VBS 的一部分；关闭后旧驱动、模拟器相关驱动更容易加载，但内核面对恶意驱动时的防护会减弱。");
+            AttachTileHelp(t3, "Hypervisor 启动类型",
+                "Hypervisor 启动类型决定开机时是否加载 Windows 的虚拟机监控程序（hypervisor）。设为 Off 后，依赖它的 Hyper-V、VBS 都不会在本次启动中运行；设为 Auto 则恢复默认加载。");
+            AttachTileHelp(t4, "Hyper-V 功能",
+                "Hyper-V 功能是 Windows 自带的虚拟机组件。未启用表示系统没有安装/开启这套功能；它和 VBS 不是同一个开关，但开启后可能占用虚拟化资源。");
+
             Grid.SetColumn(t2, 1); Grid.SetRow(t3, 1); Grid.SetColumn(t4, 1); Grid.SetRow(t4, 1);
             grid.Children.Add(t1); grid.Children.Add(t2); grid.Children.Add(t3); grid.Children.Add(t4);
             return grid;
+        }
+
+        // 点状态卡片弹出大白话说明
+        void AttachTileHelp(Border tile, string title, string body)
+        {
+            tile.Cursor = Cursors.Hand;
+            tile.ToolTip = I18n.T("点击查看说明");
+            tile.MouseLeftButtonUp += delegate { DarkMessage(title, body, "确定"); };
         }
 
         // ---------- 菜单（合为一张列表卡） ----------
@@ -1271,7 +1431,7 @@ namespace DvbWpf
             menuLive = true;
             rebuildCurrent = ShowMenu;
             var sp = new StackPanel { Margin = new Thickness(24, 22, 24, 22) };
-            sp.Children.Add(SectionLabel("当前系统状态"));
+            sp.Children.Add(StatusHeader());
             sp.Children.Add(StatusGrid());
             sp.Children.Add(MenuList());
             Navigate(sp);
@@ -1280,19 +1440,20 @@ namespace DvbWpf
         void OnMenu(string code)
         {
             if (code == "0") { Close(); return; }
-            if (code == "3" || code == "4")
+            if (code == "3")
             {
                 if (Simulate)
                 {
-                    DarkMessage("样机", "本项为只读操作（dxdiag / 安全中心），未模拟。", "确定");
+                    DarkMessage("样机", "本项为只读操作（dxdiag），未模拟。", "确定");
                     return;
                 }
-                try
-                {
-                    if (code == "3") System.Diagnostics.Process.Start("dxdiag.exe");
-                    else System.Diagnostics.Process.Start("windowsdefender:");
-                }
+                try { System.Diagnostics.Process.Start("dxdiag.exe"); }
                 catch (Exception ex) { DarkMessage("无法打开", ex.Message, "确定"); }
+                return;
+            }
+            if (code == "4")
+            {
+                ShowHvciChooser();
                 return;
             }
             if (PendingReboot())
@@ -1451,6 +1612,70 @@ namespace DvbWpf
             };
             sp.Children.Add(status);
             aboutStatus = status;
+            // 同一个处理器：失败时点击重试，发现新版时点击打开发布页（避免重复挂事件）
+            status.MouseLeftButtonUp += delegate
+            {
+                if (aboutRetry) CheckUpdate(status);
+                else if (!string.IsNullOrEmpty(aboutUrl)) OpenUrl(aboutUrl);
+            };
+
+            // Beta 更新通道开关
+            bool betaOn = BetaChannelEnabled();
+            var betaState = new TextBlock
+            {
+                Text = betaOn ? I18n.T("开") : I18n.T("关"),
+                FontFamily = Th.FF, FontSize = 11.5, FontWeight = FontWeights.Bold,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                Tag = ""
+            };
+            var betaPill = new Border
+            {
+                Width = 52, Height = 26, CornerRadius = new CornerRadius(8),
+                Child = betaState, HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            Action renderBeta = delegate
+            {
+                betaPill.Background = betaOn ? Th.Tint(Th.C("#5B93FF"), 210) : Th.Glass(70, "#FFFFFF");
+                betaPill.BorderBrush = betaOn ? Th.Accent : Th.Line;
+                betaPill.BorderThickness = new Thickness(1);
+                betaState.Foreground = betaOn ? Brushes.White : Th.Muted;
+                betaState.Text = betaOn ? I18n.T("开") : I18n.T("关");
+            };
+            renderBeta();
+
+            var betaTitle = new TextBlock { Text = "Beta 更新通道", FontFamily = Th.FF, FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Th.Text };
+            var betaDesc = new TextBlock
+            {
+                Text = "接收 Beta 预发布版本；关闭后只检查正式版",
+                FontFamily = Th.FF, FontSize = 11, Foreground = Th.Muted,
+                TextWrapping = TextWrapping.Wrap, MaxWidth = 470, Margin = new Thickness(0, 3, 0, 0)
+            };
+            var betaLeft = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            betaLeft.Children.Add(betaTitle);
+            betaLeft.Children.Add(betaDesc);
+
+            var betaGrid = new Grid();
+            betaGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            betaGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            Grid.SetColumn(betaLeft, 0); Grid.SetColumn(betaPill, 1);
+            betaGrid.Children.Add(betaLeft); betaGrid.Children.Add(betaPill);
+
+            var betaCard = new Border
+            {
+                Background = Th.Card, BorderBrush = Th.Line, BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(10), Padding = new Thickness(14, 11, 14, 11),
+                Margin = new Thickness(0, 14, 0, 0), Cursor = Cursors.Hand, Child = betaGrid
+            };
+            HookClip(betaCard, 10);
+            betaCard.MouseLeftButtonUp += delegate
+            {
+                betaOn = !betaOn;
+                SetBetaChannel(betaOn);
+                renderBeta();
+                CheckUpdate(status);   // 切换后立即按新通道重新检查
+            };
+            sp.Children.Add(betaCard);
 
             var btns = new Grid { Margin = new Thickness(0, 12, 0, 0) };
             btns.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -1479,6 +1704,14 @@ namespace DvbWpf
             Grid.SetColumn(right, 1); btns.Children.Add(right);
             sp.Children.Add(btns);
 
+            // 第二行：日志与操作历史
+            var tools = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 10, 0, 0) };
+            tools.Children.Add(ActionBtn("查看日志", false, delegate { ShowLogViewer(); }, 132));
+            var histBtn = ActionBtn("操作历史", false, delegate { ShowHistoryViewer(); }, 132);
+            histBtn.Margin = new Thickness(10, 0, 0, 0);
+            tools.Children.Add(histBtn);
+            sp.Children.Add(tools);
+
             I18n.Apply(sp);
             var shell = Shell(sp);
             d.Content = shell;
@@ -1487,11 +1720,209 @@ namespace DvbWpf
             return d;
         }
 
+        // ---------- 通用只读文本查看器（日志 / 历史），支持复制与另存 ----------
+        void ShowTextViewer(string title, string content, string saveFileName)
+        {
+            var d = new Window
+            {
+                Owner = this, WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize,
+                AllowsTransparency = true, Background = Brushes.Transparent,
+                SizeToContent = SizeToContent.Height, Width = 660 + ShellPad * 2,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ShowInTaskbar = false
+            };
+
+            var sp = new StackPanel { Margin = new Thickness(24, 22, 24, 20) };
+            sp.Children.Add(new TextBlock
+            {
+                Text = title, FontFamily = Th.FF, FontSize = 16, FontWeight = FontWeights.Bold, Foreground = Th.Text
+            });
+            sp.Children.Add(new Border { Height = 1, Background = Th.Line, Margin = new Thickness(0, 12, 0, 14) });
+
+            var box = new TextBox
+            {
+                IsReadOnly = true,
+                Text = string.IsNullOrEmpty(content) ? "" : content,
+                FontFamily = Th.Mono, FontSize = 11.5, Foreground = Th.Body,
+                Background = Th.Deep, BorderBrush = Th.Line, BorderThickness = new Thickness(1),
+                Padding = new Thickness(12, 10, 12, 10),
+                Height = 340, TextWrapping = TextWrapping.Wrap,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                AcceptsReturn = true
+            };
+            sp.Children.Add(box);
+
+            var hint = new TextBlock
+            {
+                Text = "", FontFamily = Th.FF, FontSize = 11.5, Foreground = Th.Ok,
+                Margin = new Thickness(2, 8, 0, 0), Tag = ""
+            };
+            sp.Children.Add(hint);
+
+            var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0) };
+            btns.Children.Add(ActionBtn("复制全部", false, delegate
+            {
+                try { Clipboard.SetText(box.Text); hint.Text = I18n.T("已复制到剪贴板"); }
+                catch { }
+            }, 128));
+            if (!string.IsNullOrEmpty(saveFileName))
+            {
+                var saveBtn = ActionBtn("另存为", false, delegate
+                {
+                    try
+                    {
+                        var dlg = new Microsoft.Win32.SaveFileDialog
+                        {
+                            FileName = saveFileName,
+                            Filter = "Text (*.txt)|*.txt|All (*.*)|*.*"
+                        };
+                        if (dlg.ShowDialog() == true)
+                        {
+                            System.IO.File.WriteAllText(dlg.FileName, box.Text, new System.Text.UTF8Encoding(true));
+                            hint.Text = I18n.T("日志已另存") + "：" + dlg.FileName;
+                        }
+                    }
+                    catch (Exception ex) { hint.Text = ex.Message; hint.Foreground = Th.Bad; }
+                }, 116);
+                saveBtn.Margin = new Thickness(10, 0, 0, 0);
+                btns.Children.Add(saveBtn);
+            }
+            var closeBtn = ActionBtn("关闭", true, delegate { d.Close(); }, 108);
+            closeBtn.Margin = new Thickness(10, 0, 0, 0);
+            btns.Children.Add(closeBtn);
+            sp.Children.Add(btns);
+
+            I18n.Apply(sp);
+            var shell = Shell(sp);
+            d.Content = shell;
+            d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
+            shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            d.ShowDialog();
+        }
+
+        string BuildLogContent()
+        {
+            var sb = new System.Text.StringBuilder();
+            if (diagLog.Count > 0)
+            {
+                sb.AppendLine("=== This session ===");
+                for (int i = 0; i < diagLog.Count; i++) sb.AppendLine(diagLog[i]);
+            }
+            string file = Sys.ReadLog();
+            if (!string.IsNullOrWhiteSpace(file))
+            {
+                if (sb.Length > 0) sb.AppendLine();
+                sb.AppendLine("=== Log file ===");
+                sb.Append(file.TrimEnd());
+            }
+            return sb.ToString();
+        }
+
+        void ShowLogViewer()
+        {
+            ShowTextViewer(I18n.T("运行日志"), BuildLogContent(), "DisableVBS_log.txt");
+        }
+
+        // ---------- Beta 更新通道 ----------
+        static bool BetaChannelEnabled()
+        {
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\DisableVBS"))
+                {
+                    object v = k == null ? null : k.GetValue("BetaChannel");
+                    return v is int && (int)v == 1;
+                }
+            }
+            catch { return false; }
+        }
+
+        static void SetBetaChannel(bool on)
+        {
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\DisableVBS"))
+                {
+                    if (k != null) k.SetValue("BetaChannel", on ? 1 : 0);
+                }
+            }
+            catch { }
+        }
+
+        // ---------- 操作历史：HKCU 存最近 10 条「时间|代码|结果」 ----------
+        const string HistValue = "History";
+
+        static string OpName(string code)
+        {
+            if (code == "1") return I18n.T("关闭VBS和HVCI");
+            if (code == "2") return I18n.T("还原VBS和HVCI");
+            if (code == "5") return I18n.T("给系统安装 Hyper-V");
+            if (code == "6") return I18n.T("关闭 HVCI（仅内存完整性）");
+            if (code == "7") return I18n.T("开启 HVCI（仅内存完整性）");
+            return code ?? "";
+        }
+
+        void HistoryAdd(string code, bool ok)
+        {
+            if (string.IsNullOrEmpty(code)) return;
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\DisableVBS"))
+                {
+                    if (k == null) return;
+                    var lines = new List<string>();
+                    string old = k.GetValue(HistValue) as string;
+                    if (!string.IsNullOrEmpty(old))
+                    {
+                        var arr = old.Split('\n');
+                        for (int i = 0; i < arr.Length; i++)
+                            if (!string.IsNullOrWhiteSpace(arr[i])) lines.Add(arr[i].Trim());
+                    }
+                    lines.Insert(0, DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "|" + code + "|" + (ok ? "1" : "0"));
+                    while (lines.Count > 10) lines.RemoveAt(lines.Count - 1);
+                    k.SetValue(HistValue, string.Join("\n", lines.ToArray()));
+                }
+            }
+            catch { }
+        }
+
+        void ShowHistoryViewer()
+        {
+            string content = "";
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\DisableVBS"))
+                {
+                    string old = k == null ? null : k.GetValue(HistValue) as string;
+                    if (!string.IsNullOrEmpty(old))
+                    {
+                        var sb = new System.Text.StringBuilder();
+                        var arr = old.Split('\n');
+                        for (int i = 0; i < arr.Length; i++)
+                        {
+                            var p = arr[i].Split('|');
+                            if (p.Length < 3) continue;
+                            bool ok = p[2] == "1";
+                            sb.Append(p[0]).Append("  ")
+                              .Append(OpName(p[1])).Append("  ")
+                              .Append(ok ? I18n.T("成功") : I18n.T("失败"))
+                              .AppendLine();
+                        }
+                        content = sb.ToString().TrimEnd();
+                    }
+                }
+            }
+            catch { }
+            if (string.IsNullOrWhiteSpace(content)) content = I18n.T("暂无操作记录");
+            ShowTextViewer(I18n.T("操作历史记录（最近 10 条）"), content, null);
+        }
+
         void ShowAbout() { BuildAbout().ShowDialog(); }
 
         // 界面显示带括号，tag 用连字符写法 1.0.1-Release261127，两者靠 VerParts 归一化对上
-        const string AppVer = "1.0.1 (Release 261127)";
-        const string AppDate = "2026-11-27";
+        const string AppVer = "1.0.2 (Beta)";
+        const string AppDate = "2026-12-16";
         const string RepoApi = "https://api.github.com/repos/HOSHINO61/DisableVBS/releases";
         const string RepoReleases = "https://github.com/HOSHINO61/DisableVBS/releases";
 
@@ -1700,12 +2131,15 @@ namespace DvbWpf
         // 直接走 GitHub Releases API：取列表里比本地新的第一条（含 prerelease），未鉴权每小时 60 次足够
         public void CheckUpdate(TextBlock status)
         {
+            aboutUrl = null;
+            aboutRetry = false;
             status.Foreground = Th.Muted;
             status.Cursor = Cursors.Arrow;
             status.Text = I18n.T("正在检查更新…");
             var th = new System.Threading.Thread(delegate()
             {
                 string tag = null, page = RepoReleases, txt;
+                bool retry = false;
                 try
                 {
                     string json;
@@ -1720,10 +2154,17 @@ namespace DvbWpf
                     }
                     var tags = Regex.Matches(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
                     if (tags.Count == 0) throw new NoReleaseException();
-                    // 列表按发布时间倒序，逐个找比本地新的第一条
+                    // tag_name 与 prerelease 在每个 release 对象里各出现一次，按顺序配对
+                    var pres = Regex.Matches(json, "\"prerelease\"\\s*:\\s*(true|false)");
+                    bool betaChannel = BetaChannelEnabled();
+                    // 列表按发布时间倒序，逐个找比本地新的第一条；稳定通道跳过 prerelease
                     string best = null;
                     for (int i = 0; i < tags.Count && i < 20; i++)
+                    {
+                        bool prerelease = i < pres.Count && pres[i].Groups[1].Value == "true";
+                        if (prerelease && !betaChannel) continue;
                         if (IsNewer(AppVer, tags[i].Groups[1].Value)) { best = tags[i].Groups[1].Value; break; }
+                    }
                     if (best != null)
                     {
                         tag = best;
@@ -1742,18 +2183,41 @@ namespace DvbWpf
                     tag = null;
                     txt = I18n.T("暂无已发布的版本") + " · " + RepoReleases;
                 }
+                catch (WebException we)
+                {
+                    tag = null; retry = true;
+                    var st = we.Status;
+                    if (st == WebExceptionStatus.Timeout || st == WebExceptionStatus.ConnectFailure
+                        || st == WebExceptionStatus.NameResolutionFailure || st == WebExceptionStatus.ReceiveFailure
+                        || st == WebExceptionStatus.SendFailure || st == WebExceptionStatus.ConnectionClosed)
+                        txt = I18n.T("连接超时或网络不可达，点击重试");
+                    else
+                    {
+                        var hr = we.Response as HttpWebResponse;
+                        if (hr != null && (int)hr.StatusCode >= 500)
+                            txt = I18n.T("GitHub 服务返回错误，点击重试");
+                        else
+                            txt = I18n.T("检查失败，点击重试");
+                    }
+                }
                 catch
                 {
-                    tag = null;
-                    txt = I18n.T("检查失败，请检查网络或代理设置");
+                    tag = null; retry = true;
+                    txt = I18n.T("检查失败，点击重试");
                 }
                 Dispatcher.BeginInvoke(new Action(delegate()
                 {
+                    aboutRetry = retry;
                     if (tag != null && IsNewer(AppVer, tag))
                     {
+                        aboutUrl = page;
                         status.Foreground = Th.Accent;
                         status.Cursor = Cursors.Hand;
-                        status.MouseLeftButtonUp += delegate { OpenUrl(page); };
+                    }
+                    else if (retry)
+                    {
+                        status.Foreground = Th.Warn;
+                        status.Cursor = Cursors.Hand;
                     }
                     status.Text = txt;
                 }));
@@ -1796,6 +2260,72 @@ namespace DvbWpf
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 14, 0, 0)
             };
+        }
+
+        // 菜单 4：HVCI 独立操作选择（关闭 / 开启 / 跳系统设置）
+        void ShowHvciChooser()
+        {
+            int sel = Choose("内存完整性（HVCI）",
+                "内存完整性是 Windows 的内核级代码完整性保护。你可以只切换这一项，而不改动 VBS 总开关、启动配置和 Hyper-V 功能，完成后需要重启。",
+                new string[] { "关闭 HVCI（仅内存完整性）", "开启 HVCI（仅内存完整性）", "打开 Windows 安全中心" });
+            if (sel == 0)
+            {
+                if (Ask("内存完整性（HVCI）",
+                    "关闭内存完整性后，恶意或有问题的驱动更容易进入内核。\n\n本操作只修改 HVCI 策略，不影响其他 VBS 设置，重启后生效。\n\n确定继续吗？",
+                    520, 280)) StartRun("6");
+            }
+            else if (sel == 1)
+            {
+                if (Ask("内存完整性（HVCI）",
+                    "开启内存完整性可以提升内核安全，重启后生效。\n\n确定继续吗？",
+                    520, 230)) StartRun("7");
+            }
+            else if (sel == 2)
+            {
+                try { System.Diagnostics.Process.Start("windowsdefender:"); }
+                catch (Exception ex) { DarkMessage("无法打开设置", ex.Message, "确定"); }
+            }
+        }
+
+        // 纵向选项对话框：返回点中的序号，取消/关闭返回 -1
+        int Choose(string title, string body, string[] options)
+        {
+            int sel = -1;
+            var d = new Window
+            {
+                Owner = this, WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize,
+                AllowsTransparency = true, Background = Brushes.Transparent,
+                SizeToContent = SizeToContent.Height, Width = 520 + ShellPad * 2,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ShowInTaskbar = false
+            };
+
+            var sp = new StackPanel { Margin = new Thickness(24, 22, 24, 20) };
+            sp.Children.Add(new TextBlock { Text = title, FontFamily = Th.FF, FontSize = 16, FontWeight = FontWeights.Bold, Foreground = Th.Text, Margin = new Thickness(0, 0, 0, 12) });
+            sp.Children.Add(new TextBlock { Text = body, FontFamily = Th.FF, FontSize = 13.5, Foreground = Th.Body, TextWrapping = TextWrapping.Wrap, LineHeight = 22 });
+
+            var ops = new StackPanel { Margin = new Thickness(0, 20, 0, 0) };
+            for (int i = 0; i < options.Length; i++)
+            {
+                int idx = i;
+                var b = ActionBtn(options[i], i == 0, delegate { sel = idx; d.Close(); }, 360);
+                b.HorizontalAlignment = HorizontalAlignment.Center;
+                if (i > 0) b.Margin = new Thickness(0, 10, 0, 0);
+                ops.Children.Add(b);
+            }
+            var cancel = ActionBtn("取消", false, delegate { d.Close(); }, 360);
+            cancel.HorizontalAlignment = HorizontalAlignment.Center;
+            cancel.Margin = new Thickness(0, 10, 0, 0);
+            ops.Children.Add(cancel);
+            sp.Children.Add(ops);
+
+            I18n.Apply(sp);
+            var shell = Shell(sp);
+            d.Content = shell;
+            d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
+            shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            d.ShowDialog();
+            return sel;
         }
 
         void ShowPinConfirm()
@@ -1884,10 +2414,16 @@ namespace DvbWpf
         void StartRun(string code)
         {
             DoneShown = false;
+            lastRunCode = code;
             bool single = code != "1";
             if (single)
             {
-                sentences = new string[] { code == "2" ? "正在还原，请稍候……" : "正在添加Hyper-V，请稍候……" };
+                string s;
+                if (code == "2") s = "正在还原，请稍候……";
+                else if (code == "6") s = "正在关闭内存完整性（HVCI）……";
+                else if (code == "7") s = "正在开启内存完整性（HVCI）……";
+                else s = "正在添加Hyper-V，请稍候……";
+                sentences = new string[] { s };
                 ticks = new int[] { 40 };
                 stepLogs = new string[] { };
             }
@@ -1927,6 +2463,7 @@ namespace DvbWpf
             eng.OnLog = delegate(string s) { Dispatcher.BeginInvoke(new Action(delegate { AddLog(s); })); };
             eng.OnFinish = delegate(bool ok, string detail)
             {
+                HistoryAdd(code, ok);
                 Dispatcher.BeginInvoke(new Action(delegate
                 {
                     for (int i = 0; i < rows.Count; i++) rows[i].SetState(2, null);
@@ -2253,7 +2790,9 @@ namespace DvbWpf
             sp.Children.Add(AccentRule(28));
             sp.Children.Add(new TextBlock { Text = "完成", TextAlignment = TextAlignment.Center, FontFamily = Th.FF, FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Th.Text, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 14, 0, 0) });
             sp.Children.Add(new TextBlock { Text = "设置已完成。接下来请保存文件并重启。", FontFamily = Th.FF, FontSize = 13.5, Foreground = Th.Body, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 620, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 12, 0, 0) });
-            sp.Children.Add(new TextBlock { Text = "重启过程中若出现黑底白字的英文界面，请连续按 F3 键走完剩余流程", FontFamily = Th.FF, FontSize = 13.5, Foreground = Th.Body, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 620, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) });
+            // F3 黑底白字流程只属于菜单 1 的 SecConfig 引导项，单独切 HVCI 时不提示
+            if (lastRunCode == "1")
+                sp.Children.Add(new TextBlock { Text = "重启过程中若出现黑底白字的英文界面，请连续按 F3 键走完剩余流程", FontFamily = Th.FF, FontSize = 13.5, Foreground = Th.Body, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 620, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) });
 
             if (fail)
             {
