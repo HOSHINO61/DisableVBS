@@ -88,6 +88,26 @@ namespace DvbWpf
             }
             catch { }
         }
+
+        // 改动前先把 DeviceGuard 注册表项导出成 .reg，出问题时双击即可导回；返回备份路径，失败返回空串
+        public static string BackupDeviceGuard(Action<string> onLog)
+        {
+            try
+            {
+                string dir = AppDomain.CurrentDomain.BaseDirectory;
+                string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                string path = Path.Combine(dir, "DvbBackup_" + stamp + ".reg");
+                int rc = Run("reg.exe",
+                    "export \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\" \"" + path + "\" /y", onLog);
+                if (rc == 0 && File.Exists(path)) return path;
+                return "";
+            }
+            catch (Exception ex)
+            {
+                if (onLog != null) onLog("[备份失败] " + ex.Message);
+                return "";
+            }
+        }
     }
 
     static class Detect
@@ -157,6 +177,12 @@ namespace DvbWpf
             fails = "";
             try
             {
+                if (code == "1" || code == "2")
+                {
+                    string bak = Sys.BackupDeviceGuard(OnLog);
+                    if (bak.Length > 0) OnLog("[备份] DeviceGuard 注册表已导出：" + bak);
+                    else OnLog("[备份] 注册表备份未生成（不影响后续操作，建议自行创建还原点）");
+                }
                 if (code == "1") Disable();
                 else if (code == "2") Restore();
                 else if (code == "5") InstallHv();

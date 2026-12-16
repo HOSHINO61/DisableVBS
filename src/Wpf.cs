@@ -182,6 +182,16 @@ namespace DvbWpf
             Exact["运行记录"] = "Run log";
             Exact["管理员权限已确认"] = "Administrator privileges confirmed";
 
+            // 新增：备份 / 还原点 / 权限 / 诊断复制相关文案
+            Exact["需要管理员权限"] = "Administrator privileges required";
+            Exact["本工具必须以管理员身份运行，请在 UAC 提示中选择「是」。"] = "This tool must run as administrator. Please choose Yes on the UAC prompt.";
+            Exact["创建还原点"] = "Restore point";
+            Exact["操作前建议先创建系统还原点（Win + S 搜索「创建还原点」），方便出问题时还原。"] = "Before applying changes, create a system restore point (Win+S, search \"Create a restore point\") so you can roll back if needed.";
+            Exact["当前系统保护似乎未开启，建议先打开系统保护并创建还原点。"] = "System protection appears to be off. Turn it on and create a restore point first.";
+            Exact["（非家庭版），通常自带 Hyper-V，本项不需要执行。"] = " (non-Home edition). Hyper-V is usually included; this item is not needed.";
+            Exact["复制版本、系统信息、状态与最近运行记录到剪贴板"] = "Version, system info, status and recent log are copied to the clipboard";
+            Rule("当前系统：", "Current edition: ");
+
             Exact["正在执行，请稍候（通常需要 1-10分钟）……"] = "Running, please wait (usually 1-10 minutes)...";
             Exact["正在还原，请稍候……"] = "Restoring, please wait...";
             Exact["正在添加Hyper-V，请稍候……"] = "Adding Hyper-V, please wait...";
@@ -494,6 +504,7 @@ namespace DvbWpf
         public TextBlock aboutStatus;
         bool detectStarted;
         string stVbs, stHvci, stHvl, stHv;
+        readonly List<string> diagLog = new List<string>();
 
         public MainWindow()
         {
@@ -1304,18 +1315,31 @@ namespace DvbWpf
                     "即将还原 VBS 与内存完整性，这样做可以提升系统安全性\n"
                   + "但是，若您需要使用VMware等虚拟机，则不建议还原，\n"
                   + "完成后需要重启才会生效。\n\n"
-                  + "您真的要还原吗?", 470, 250)) StartRun("2");
+                  + "操作前建议先创建系统还原点（Win + S 搜索「创建还原点」），方便出问题时还原。\n\n"
+                  + "您真的要还原吗?", 470, 268)) StartRun("2");
                 return;
             }
             if (code == "5")
             {
-                if (Ask("给系统安装 Hyper-V",
-                    "本机 Hyper-V 功能当前状态：已启用（已启用时则不建议执行）\n\n"
-                  + "本项会从系统自带的包目录里添加 Hyper-V 组件\n\n"
-                  + "* Pro / 企业版 / 工作站版本本身就带 Hyper-V，不需要执行本项。\n"
-                  + "* 执行完成后必须重启，让系统安装完，再继续操作。\n"
-                  + "* 在非家庭版上执行后可能进不去系统；重启若出现“正在更新/为你自定义功能”属正常情况，请勿断电。\n\n"
-                  + "您真的要执行吗?", 650, 380)) StartRun("5");
+                string body;
+                if (IsHomeEdition())
+                {
+                    body = "本机 Hyper-V 功能当前状态：已启用（已启用时则不建议执行）\n\n"
+                         + "本项会从系统自带的包目录里添加 Hyper-V 组件\n\n"
+                         + "* Pro / 企业版 / 工作站版本本身就带 Hyper-V，不需要执行本项。\n"
+                         + "* 执行完成后必须重启，让系统安装完，再继续操作。\n"
+                         + "* 在非家庭版上执行后可能进不去系统；重启若出现“正在更新/为你自定义功能”属正常情况，请勿断电。\n\n"
+                         + "您真的要执行吗?";
+                }
+                else
+                {
+                    string ed = OsEditionName(OsEditionId(), I18n.En);
+                    body = "当前系统：" + ed + "（非家庭版），通常自带 Hyper-V，本项不需要执行。\n\n"
+                         + "本项会从系统自带的包目录里添加 Hyper-V 组件\n\n"
+                         + "* 在非家庭版上执行后可能进不去系统；重启若出现“正在更新/为你自定义功能”属正常情况，请勿断电。\n\n"
+                         + "您真的要执行吗?";
+                }
+                if (Ask("给系统安装 Hyper-V", body, 650, 380)) StartRun("5");
                 return;
             }
             StartRun(code);
@@ -1438,16 +1462,15 @@ namespace DvbWpf
             right.Children.Add(ActionBtn("GitHub 仓库", false, delegate { OpenUrl("https://github.com/HOSHINO61/DisableVBS"); }, 128));
             var issues = ActionBtn("反馈问题", false, delegate
             {
-                // 先把版本与系统信息放进剪贴板，方便直接粘到 issue 里
+                // 先把版本、系统、四项状态与最近运行记录放进剪贴板，方便直接粘到 issue 里
                 try
                 {
-                    string osTxt = OsInfo();
-                    Clipboard.SetText("DisableVBS " + AppVer + (osTxt.Length > 0 ? "\n" + osTxt : ""));
+                    Clipboard.SetText(BuildDiagnostic());
                 }
                 catch { }
                 OpenUrl("https://github.com/HOSHINO61/DisableVBS/issues");
             }, 148);
-            issues.ToolTip = I18n.T("会先把版本与系统信息复制到剪贴板");
+            issues.ToolTip = I18n.T("复制版本、系统信息、状态与最近运行记录到剪贴板");
             issues.Margin = new Thickness(10, 0, 0, 0);
             right.Children.Add(issues);
             var ok = ActionBtn("关闭", true, delegate { d.Close(); }, 108);
@@ -1599,6 +1622,81 @@ namespace DvbWpf
             return sb.ToString();
         }
 
+        // ---------- 权限 / 版本 / 还原点 辅助判断 ----------
+        public static bool IsAdmin()
+        {
+            try
+            {
+                var id = System.Security.Principal.WindowsIdentity.GetCurrent();
+                var p = new System.Security.Principal.WindowsPrincipal(id);
+                return p.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+            }
+            catch { return false; }
+        }
+
+        static string OsEditionId()
+        {
+            OsInfo();   // 触发注册表读取，填充 osEd
+            return osEd ?? "";
+        }
+
+        static bool IsHomeEdition()
+        {
+            string e = OsEditionId();
+            return e == "Core" || e == "CoreSingleLanguage" || e == "CoreCountrySpecific";
+        }
+
+        // SystemRestore\DisableSR=1 表示系统保护被关闭；读不到时返回 unknown
+        static string RestorePointFlag()
+        {
+            try
+            {
+                using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore"))
+                {
+                    if (k == null) return "unknown";
+                    object v = k.GetValue("DisableSR");
+                    if (v is int) return (int)v == 1 ? "off" : "on";
+                }
+            }
+            catch { }
+            return "unknown";
+        }
+
+        // 反馈 Issue 前复制：版本 + 系统 + 四项状态 + 最近运行记录（内存 + 日志文件尾部）
+        string BuildDiagnostic()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append("DisableVBS ").Append(AppVer).Append("\n");
+            string os = OsInfo();
+            if (os.Length > 0) sb.Append(os).Append("\n");
+            sb.Append("VBS: ").Append(stVbs ?? LoadingText).Append("\n");
+            sb.Append("HVCI: ").Append(stHvci ?? LoadingText).Append("\n");
+            sb.Append("Hypervisor: ").Append(stHvl ?? LoadingText).Append("\n");
+            sb.Append("Hyper-V: ").Append(stHv ?? LoadingText).Append("\n");
+            if (LastFailDetail.Length > 0) sb.Append("Last failure: ").Append(LastFailDetail).Append("\n");
+
+            var lines = new List<string>(diagLog);
+            try
+            {
+                string logPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DisableVBS_\u65e5\u5fd7.txt");
+                if (System.IO.File.Exists(logPath))
+                {
+                    var all = System.IO.File.ReadAllLines(logPath, System.Text.Encoding.GetEncoding(936));
+                    int start = Math.Max(0, all.Length - 30);
+                    for (int i = start; i < all.Length; i++) if (all[i].Trim().Length > 0) lines.Add(all[i]);
+                }
+            }
+            catch { }
+
+            if (lines.Count > 0)
+            {
+                sb.Append("\n--- Recent log ---\n");
+                int from = Math.Max(0, lines.Count - 30);
+                for (int i = from; i < lines.Count; i++) sb.Append(lines[i]).Append("\n");
+            }
+            return sb.ToString().TrimEnd();
+        }
+
         // 直接走 GitHub Releases API：取列表里比本地新的第一条（含 prerelease），未鉴权每小时 60 次足够
         public void CheckUpdate(TextBlock status)
         {
@@ -1716,8 +1814,28 @@ namespace DvbWpf
                 TextAlignment = TextAlignment.Center, MaxWidth = 620, Margin = new Thickness(0, 14, 0, 0), LineHeight = 24
             };
             sp.Children.Add(body);
+
+            // 还原点引导：提示创建系统还原点；系统保护被关闭时给出更明确的警告
+            string rpNote = RestorePointFlag() == "off"
+                ? "当前系统保护似乎未开启，建议先打开系统保护并创建还原点。"
+                : "操作前建议先创建系统还原点（Win + S 搜索「创建还原点」），方便出问题时还原。";
+            var rpBlock = new TextBlock
+            {
+                Text = I18n.T(rpNote),
+                FontFamily = Th.FF, FontSize = 12, Foreground = Th.Muted, TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center, MaxWidth = 620, Margin = new Thickness(0, 12, 0, 0), LineHeight = 20
+            };
+            sp.Children.Add(rpBlock);
+
             var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 26, 0, 0) };
             btns.Children.Add(ActionBtn("继续", true, delegate { StartRun("1"); }, 118));
+            var rpBtn = ActionBtn("创建还原点", false, delegate
+            {
+                try { System.Diagnostics.Process.Start("SystemPropertiesProtection.exe"); }
+                catch (Exception ex) { DarkMessage("无法打开", ex.Message, "确定"); }
+            }, 132);
+            rpBtn.Margin = new Thickness(14, 0, 0, 0);
+            btns.Children.Add(rpBtn);
             var b2 = ActionBtn("取消并跳转设置", false, delegate { OpenSignInOptions(); ShowMenu(); }, 178);
             b2.Margin = new Thickness(14, 0, 0, 0);
             btns.Children.Add(b2);
@@ -1990,6 +2108,8 @@ namespace DvbWpf
 
         void AddLog(string text)
         {
+            diagLog.Add(text);
+            if (diagLog.Count > 200) diagLog.RemoveAt(0);
             if (logPanel == null) return;
             var tb = new TextBlock
             {
@@ -2372,6 +2492,14 @@ namespace DvbWpf
                 enc.Frames.Add(BitmapFrame.Create(rtb));
                 using (var fs = System.IO.File.Create(args[1])) enc.Save(fs);
                 w.Close();
+                return;
+            }
+
+            // 提权兜底：manifest 要求管理员，若 UAC 被拒绝或进程被剥离了权限，这里给一句明确提示再退出
+            if (!MainWindow.IsAdmin())
+            {
+                MessageBox.Show(I18n.T("本工具必须以管理员身份运行，请在 UAC 提示中选择「是」。"),
+                    I18n.T("需要管理员权限"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
