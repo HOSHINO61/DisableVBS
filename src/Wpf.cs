@@ -255,6 +255,10 @@ namespace DvbWpf
             Exact["接收 Beta 预发布版本；关闭后只检查正式版"] = "Receive Beta prereleases; when off, only stable releases are checked";
             Exact["开"] = "On";
             Exact["关"] = "Off";
+            Exact["高风险操作再次确认"] = "High-risk operation: confirm again";
+            Exact["再次确认：非家庭版通常不需要执行本项，继续可能导致重启后无法进入系统。\n\n如果你确定要执行，请先确认已创建系统还原点或准备好安装介质。\n\n仍要继续吗？"] =
+                "Confirm again: this item is normally unnecessary on non-Home editions, and continuing may make the system unbootable after reboot.\n\nMake sure you have a restore point or installation media ready.\n\nContinue anyway?";
+            Exact["仍要继续"] = "Continue anyway";
 
             Exact["正在执行，请稍候（通常需要 1-10分钟）……"] = "Running, please wait (usually 1-10 minutes)...";
             Exact["正在还原，请稍候……"] = "Restoring, please wait...";
@@ -1505,7 +1509,17 @@ namespace DvbWpf
                          + "* 在非家庭版上执行后可能进不去系统；重启若出现“正在更新/为你自定义功能”属正常情况，请勿断电。\n\n"
                          + "您真的要执行吗?";
                 }
-                if (Ask("给系统安装 Hyper-V", body, 650, 380)) StartRun("5");
+                if (Ask("给系统安装 Hyper-V", body, 650, 380))
+                {
+                    // 非家庭版有误执行后无法进系统的风险，第一道说明后再强制确认一次
+                    if (!IsHomeEdition() &&
+                        !Ask("高风险操作再次确认",
+                            "再次确认：非家庭版通常不需要执行本项，继续可能导致重启后无法进入系统。\n\n"
+                          + "如果你确定要执行，请先确认已创建系统还原点或准备好安装介质。\n\n"
+                          + "仍要继续吗？", 560, 286, "仍要继续"))
+                        return;
+                    StartRun("5");
+                }
                 return;
             }
             StartRun(code);
