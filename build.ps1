@@ -1,6 +1,6 @@
 # DisableVBS build script (no .NET SDK required)
 # Usage: powershell -ExecutionPolicy Bypass -File .\build.ps1 [-Out Name.exe]
-param([string]$Out = "DisableVBS_v1.0.0-Beta.exe")
+param([string]$Out = "DisableVBS_1.0.2.exe")
 
 $ErrorActionPreference = "Stop"
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }

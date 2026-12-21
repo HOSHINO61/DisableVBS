@@ -4,11 +4,11 @@
 
 A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**, **Memory Integrity (HVCI)** and related Hyper-V boot settings.
 
-[![Release](https://img.shields.io/github/v/release/HOSHINO61/DisableVBS?include_prereleases&label=release)](https://github.com/HOSHINO61/DisableVBS/releases)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/HOSHINO61/DisableVBS?label=release)](https://github.com/HOSHINO61/DisableVBS/releases)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)](https://github.com/HOSHINO61/DisableVBS)
 
-> ⚠️ 当前 `1.0.2 Beta` 是测试版本，会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
+> ⚠️ `1.0.2` 正式版仍会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
 
 [中文说明](#中文) · [English](#english)
 
@@ -18,8 +18,15 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 ### 下载
 
-- **1.0.2 Beta 预发布版**：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
-- 所有版本与正式版：[Releases 页面](https://github.com/HOSHINO61/DisableVBS/releases)
+- **1.0.2 正式版**：[DisableVBS_1.0.2.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe)
+- 历史预发布版 `1.0.2 Beta`：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
+- 所有版本：[Releases 页面](https://github.com/HOSHINO61/DisableVBS/releases)
+
+`1.0.2` 的 SHA256：
+
+```text
+002A5274562B899B109B6A9F0799EEED5EEC5D8D0CE9B14BA731880B202CB678
+```
 
 `1.0.2-Beta` 的 SHA256：
 
@@ -70,7 +77,7 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 
 点击任意状态卡片，可以查看该项的通俗解释和关闭后的影响。
 
-### 1.0.2 Beta 更新内容
+### 1.0.2 更新内容
 
 **安全与还原**
 
@@ -94,6 +101,8 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 - 自动记住窗口位置；如果保存的位置已离开当前屏幕，会回退到默认居中位置。
 - 关于页新增 **Beta 更新通道**：关闭时只检查正式版，开启后才会检查 GitHub 预发布版本。
 - 修复自定义卡片点击事件被窗口拖动逻辑吞掉的问题。
+- 修复较长确认提示可能把「取消 / 继续」按钮挤出窗口的问题。
+- 许可证更新为 **MITNC-1.0**：源码公开可审计，但不是 OSI 定义的标准开源许可证。
 
 ### 界面截图
 
@@ -105,7 +114,7 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 |---|---|
 | ![完成](docs/screenshots/done.png) | ![重启](docs/screenshots/rebooting.png) |
 
-> 上述截图来自较早版本，核心操作流程保持一致；1.0.2 Beta 新增的日志、历史、Beta 通道和 HVCI 选项以实际界面为准。
+> 上述截图来自较早版本，核心操作流程保持一致；1.0.2 新增的日志、历史、Beta 通道和 HVCI 选项以实际界面为准。
 
 ### 已验证环境
 
@@ -115,12 +124,12 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 |---|---|---|
 | Windows 11 26H2 家庭版 26300.9550 | ✅ 含二次重启不复燃 | ✅ |
 
-`1.0.2 Beta` 已完成编译和主要界面流程检查。由于系统级操作与 Windows 版本、OEM 策略和当前补丁状态有关，其他版本的实际结果仍欢迎通过 Issue 反馈。
+`1.0.2` 已完成编译和主要界面流程检查。由于系统级操作与 Windows 版本、OEM 策略和当前补丁状态有关，其他版本的实际结果仍欢迎通过 Issue 反馈。
 
 ### 使用步骤
 
 1. **先创建系统还原点**：`Win + S` 搜索“创建还原点”，选择系统盘并创建还原点。
-2. 从 Releases 下载 `DisableVBS_1.0.2-Beta.exe`。
+2. 从 Releases 下载 `DisableVBS_1.0.2.exe`。
 3. 右键以管理员身份运行，或接受启动时的 UAC 提权提示。
 4. 根据界面菜单选择操作；执行前阅读确认窗口中的风险提示。
 5. 完成后按提示重启。
@@ -140,7 +149,7 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 不需要安装完整 .NET SDK 或 Visual Studio，使用 Windows 自带的 `csc.exe` 即可：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2-Beta.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2.exe
 ```
 
 运行依赖：
@@ -160,7 +169,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2-Beta.
 - 通过 DISM 启用或禁用 Windows 可选功能；
 - 访问或更新 EFI 系统分区中的 SecConfig 文件。
 
-所有源码均在本仓库公开，可自行审计、编译。即使工具会尝试导出注册表备份，也不能替代系统还原点或完整备份。
+所有源码均在本仓库公开，可自行审计、编译。即使工具会尝试导出注册表备份，也不能替代系统还原点或完整备份。本项目使用带特定主体限制的源代码可用许可证，并不等同于 OSI 定义的标准开源许可证。
 
 ### 如何还原
 
@@ -207,7 +216,7 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 1. 加密壳使外部无法审计具体执行内容；
 2. 控制台界面难以清晰展示状态、返回码、日志和恢复入口。
 
-`v1.0.0-Beta` 开始改为完全开源的 C# / WPF 图形界面。`1.0.2 Beta` 在此基础上补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道。
+`v1.0.0-Beta` 开始改为源码公开、可自行审计的 C# / WPF 图形界面。`1.0.2` 在此基础上补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道。
 
 旧命令行版本（[Gitee: HOSHINO6/DisableVBS](https://gitee.com/HOSHINO6/DisableVBS)）已停止维护，仅作为历史版本保留。原版 bat 到 C# 的步骤对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
 
@@ -230,7 +239,9 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 
 ### 许可
 
-MIT License，见 [LICENSE](LICENSE)。
+本项目采用 **MITNC-1.0（MIT + NO CLAUDE）**。除 [LICENSE](LICENSE) 明确排除的 Anthropic, PBC 及其关联方、代理人、爬虫、训练/评测系统和相关产品外，其他个人与组织按 MIT 风格条款获得使用、复制、修改、合并、发布、分发、再许可和销售授权。
+
+由于该许可证限制特定组织，它属于 **source-available（源代码可用）** 许可，不是 OSI 定义下的标准开源许可证；GitHub 可能将其识别为 Other / 自定义许可证。完整条款见 [LICENSE](LICENSE)。
 
 ---
 
@@ -240,18 +251,19 @@ DisableVBS is a WPF GUI for turning Windows VBS and Memory Integrity (HVCI) off 
 
 ### Download
 
-- **1.0.2 Beta prerelease**: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
+- **1.0.2 stable**: [DisableVBS_1.0.2.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe)
+- Previous 1.0.2 Beta prerelease: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
 - [All releases](https://github.com/HOSHINO61/DisableVBS/releases)
 
 SHA256:
 
 ```text
-A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
+002A5274562B899B109B6A9F0799EEED5EEC5D8D0CE9B14BA731880B202CB678
 ```
 
 The executable is not code-signed, so Windows may show a SmartScreen prompt on first run.
 
-### Highlights in 1.0.2 Beta
+### Highlights in 1.0.2
 
 - Export the DeviceGuard registry key before disable/restore/HVCI operations.
 - Restore-point guidance and a shortcut to Windows system protection settings.
@@ -264,6 +276,8 @@ The executable is not code-signed, so Windows may show a SmartScreen prompt on f
 - Click status tiles for plain-language explanations.
 - Remember window position and add an opt-in Beta update channel.
 - Fix custom cards whose click could be swallowed by window drag handling.
+- Fix confirmation dialogs where long text could push the action buttons out of view.
+- Change the license to MITNC-1.0, a source-available custom license rather than an OSI open-source license.
 
 ### Requirements
 
@@ -277,7 +291,7 @@ The executable is not code-signed, so Windows may show a SmartScreen prompt on f
 No full .NET SDK or Visual Studio is required:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2-Beta.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2.exe
 ```
 
 If the output executable is running, the build script writes to a `_2` or `_3` suffixed file instead.
@@ -290,4 +304,4 @@ To restore, run the tool as administrator and choose menu item `2`, use a system
 
 ### License
 
-MIT licensed. See [LICENSE](LICENSE).
+Licensed under **MITNC-1.0 (MIT + NO CLAUDE)**. This is a source-available custom license rather than an OSI open-source license; see [LICENSE](LICENSE) for the excluded-party terms.

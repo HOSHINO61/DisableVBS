@@ -6,4 +6,4 @@
 [assembly: AssemblyCopyright("Copyright (c) 2026 HOSHINO61")]
 [assembly: AssemblyVersion("1.0.2.0")]
 [assembly: AssemblyFileVersion("1.0.2.0")]
-[assembly: AssemblyInformationalVersion("1.0.2 (Beta)")]
+[assembly: AssemblyInformationalVersion("1.0.2")]

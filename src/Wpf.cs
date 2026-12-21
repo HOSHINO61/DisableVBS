@@ -108,7 +108,7 @@ namespace DvbWpf
         public static bool Hant = false;
 
         public const string NoteZh =
-            "1.0.2 Beta 测试版更新：\n\n"
+            "1.0.2 正式版更新：\n\n"
           + "安全与还原：\n"
           + "· 执行关闭/还原前自动导出 DeviceGuard 注册表备份\n"
           + "· 关闭流程增加系统还原点引导与「创建还原点」入口\n"
@@ -123,13 +123,15 @@ namespace DvbWpf
           + "· 菜单 4 支持单独关闭/开启 HVCI（内存完整性），不再只能跳转设置页\n"
           + "· 点击状态卡片可查看各项含义与影响\n"
           + "· 自动记住窗口位置\n"
-          + "· 新增 Beta 更新通道开关，稳定通道不会收到预发布版本\n\n"
+          + "· 新增 Beta 更新通道开关，稳定通道不会收到预发布版本\n"
+          + "· 修复较长确认提示可能把操作按钮挤出窗口的问题\n"
+          + "· 许可证更新为 MITNC-1.0 源代码可用许可\n\n"
           + "若要了解完整更新内容，请前往 https://github.com/HOSHINO61/DisableVBS\n\n"
           + "若您在使用中遇到任何问题，请前往\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "根据操作提示进行有效反馈。我们会尽快处理您遇到的问题。";
 
         public const string NoteEn =
-            "1.0.2 Beta update:\n\n"
+            "1.0.2 stable update:\n\n"
           + "Safety and restore:\n"
           + "· Export a DeviceGuard registry backup before disable/restore operations\n"
           + "· Restore-point guidance and a shortcut to create one in the disable flow\n"
@@ -144,7 +146,9 @@ namespace DvbWpf
           + "· Menu 4 can turn HVCI (Memory Integrity) off/on alone instead of only opening Settings\n"
           + "· Click a status tile to learn what it means and its impact\n"
           + "· Remember the window position\n"
-          + "· Add a Beta update channel switch; the stable channel ignores prereleases\n\n"
+          + "· Add a Beta update channel switch; the stable channel ignores prereleases\n"
+          + "· Fix confirmation dialogs where long text could push the action buttons out of view\n"
+          + "· Change the license to MITNC-1.0, a source-available license\n\n"
           + "For the full changelog, see https://github.com/HOSHINO61/DisableVBS\n\n"
           + "If you run into any problem, report it at\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "and follow the instructions there. We will get back to you as soon as possible.";
@@ -155,7 +159,6 @@ namespace DvbWpf
         static I18n()
         {
             Exact["关闭/还原 Hyper-V和VBS"] = "Disable / Restore Hyper-V & VBS";
-            Exact["本版本为测试版，不代表最终品质"] = "Test build - not the final quality";
             Exact["当前系统状态"] = "System status";
             Exact["VBS（基于虚拟化的安全）"] = "VBS (Virtualization-Based Security)";
             Exact["HVCI（内存完整性）"] = "HVCI (Memory Integrity)";
@@ -1538,8 +1541,10 @@ namespace DvbWpf
             {
                 Owner = this, WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize,
                 AllowsTransparency = true, Background = Brushes.Transparent,
-                SizeToContent = SizeToContent.Manual,
-                Width = w + ShellPad * 2, Height = h + ShellPad * 2 + (I18n.En ? 34 : 0),
+                // 高度随正文增长；h 只作为最小高度，避免长提示/英文文案把按钮挤出窗口
+                SizeToContent = SizeToContent.Height,
+                Width = w + ShellPad * 2,
+                MinHeight = h + ShellPad * 2 + (I18n.En ? 34 : 0),
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 ShowInTaskbar = false
             };
@@ -1943,8 +1948,8 @@ namespace DvbWpf
         void ShowAbout() { BuildAbout().ShowDialog(); }
 
         // 界面显示带括号，tag 用连字符写法 1.0.1-Release261127，两者靠 VerParts 归一化对上
-        const string AppVer = "1.0.2 (Beta)";
-        const string AppDate = "2026-12-16";
+        const string AppVer = "1.0.2";
+        const string AppDate = "2026-12-21";
         const string RepoApi = "https://api.github.com/repos/HOSHINO61/DisableVBS/releases";
         const string RepoReleases = "https://github.com/HOSHINO61/DisableVBS/releases";
 
