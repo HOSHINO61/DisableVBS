@@ -10,6 +10,8 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 > ⚠️ `1.0.2` 正式版仍会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
 
+> 📦 **仓库说明**：GitHub 为主仓库；[Gitee 仓库](https://gitee.com/HOSHINO6/DisableVBS) 是其国内镜像，`master` 与 GitHub `main` 同步。安装包发布、Issue 反馈与更新检查以 GitHub 为准；旧版命令行脚本保留在 Gitee 的 [`legacy` 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)。
+
 [中文说明](#中文) · [English](#english)
 
 ---
@@ -218,7 +220,7 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 
 `v1.0.0-Beta` 开始改为源码公开、可自行审计的 C# / WPF 图形界面。`1.0.2` 在此基础上补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道。
 
-旧命令行版本（[Gitee: HOSHINO6/DisableVBS](https://gitee.com/HOSHINO6/DisableVBS)）已停止维护，仅作为历史版本保留。原版 bat 到 C# 的步骤对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
+旧命令行版本已停止维护，仅作为历史版本保留在 Gitee 仓库的 [legacy 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)（以及 `2610`、`2610V2` 标签）。原版 bat 到 C# 的步骤对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
 
 ### 特别鸣谢
 
@@ -248,6 +250,8 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 ## English
 
 DisableVBS is a WPF GUI for turning Windows VBS and Memory Integrity (HVCI) off or back on. It also exposes Hyper-V installation, read-only diagnostics, HVCI-only switching, registry backup, logs and local operation history.
+
+> 📦 **Repository note**: GitHub is the primary repository. The [Gitee repository](https://gitee.com/HOSHINO6/DisableVBS) is a China mirror of `main`; releases, update checks and issue tracking live on GitHub. The legacy command-line script is kept on the `legacy` branch there.
 
 ### Download
 
