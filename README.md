@@ -12,7 +12,7 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 > 📦 **仓库说明**：GitHub 为主仓库；[Gitee 仓库](https://gitee.com/HOSHINO6/DisableVBS) 是其国内镜像，`master` 与 GitHub `main` 同步，并同步正式版 Release 附件。Issue 反馈与自动更新检查以 GitHub 为准；旧版命令行脚本保留在 Gitee 的 [`legacy` 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)。
 
-[中文说明](#中文) · [English](#english)
+[中文说明](#中文) · [English](#english) · [Wiki 文档](https://github.com/HOSHINO61/DisableVBS/wiki)
 
 ---
 
