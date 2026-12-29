@@ -1,6 +1,6 @@
 # DisableVBS build script (no .NET SDK required)
 # Usage: powershell -ExecutionPolicy Bypass -File .\build.ps1 [-Out Name.exe]
-param([string]$Out = "DisableVBS_1.0.2.exe")
+param([string]$Out = "DisableVBS_1.0.3.exe")
 
 $ErrorActionPreference = "Stop"
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
@@ -43,8 +43,10 @@ $refs = @(
   "/r:System.dll", "/r:System.Drawing.dll", "/r:System.Core.dll"
 )
 $icon = Join-Path $src "app.ico"
+$hyperv = Join-Path $src "hyperv.png"
 $cscArgs = @("/nologo", "/target:winexe", "/utf8output", "/win32manifest:$manifest", "/out:$target")
 if (Test-Path $icon) { $cscArgs += "/win32icon:$icon" }
+if (Test-Path $hyperv) { $cscArgs += "/resource:$hyperv,DisableVBS.hyperv.png" }
 $cscArgs += $refs
 $cscArgs += @((Join-Path $src "Wpf.cs"), (Join-Path $src "Engine.cs"), (Join-Path $src "AssemblyInfo.cs"))
 

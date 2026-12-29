@@ -106,49 +106,38 @@ namespace DvbWpf
     {
         public static bool En = false;
         public static bool Hant = false;
+        public static bool Auto = false;
 
         public const string NoteZh =
-            "1.0.2 正式版更新：\n\n"
-          + "安全与还原：\n"
-          + "· 执行关闭/还原前自动导出 DeviceGuard 注册表备份\n"
-          + "· 关闭流程增加系统还原点引导与「创建还原点」入口\n"
-          + "· 菜单 5 会识别家庭版/非家庭版，非家庭版给出更明确的风险提示\n"
-          + "· 缺少管理员权限时给出明确提示\n\n"
-          + "诊断与反馈：\n"
-          + "· 反馈问题时一键复制版本、系统、四项状态、失败原因和最近日志\n"
-          + "· 关于页可直接查看、复制和另存运行日志，日志改为 UTF-8 编码\n"
-          + "· 状态区支持手动刷新；检查更新失败可点击重试并区分网络错误\n"
-          + "· 新增最近 10 条操作历史记录\n\n"
-          + "操作与界面：\n"
-          + "· 菜单 4 支持单独关闭/开启 HVCI（内存完整性），不再只能跳转设置页\n"
-          + "· 点击状态卡片可查看各项含义与影响\n"
-          + "· 自动记住窗口位置\n"
-          + "· 新增 Beta 更新通道开关，稳定通道不会收到预发布版本\n"
-          + "· 修复较长确认提示可能把操作按钮挤出窗口的问题\n"
-          + "· 许可证更新为 MITNC-1.0 源代码可用许可\n\n"
+            "1.0.3 正式版更新：\n\n"
+          + "虚拟机与语言：\n"
+          + "· 启动时识别常见虚拟机；检测到虚拟机后提示部分底层操作可能无法生效\n"
+          + "· 虚拟机环境会在状态区显示标签，实体机不显示该标签\n"
+          + "· 语言菜单新增「自动 / Auto」，按系统显示语言选择简体、繁体或 English\n"
+          + "· 手动选择语言后才保存；选择 Auto 会清除已保存设置，右上角固定显示「语言/Lang」\n\n"
+          + "状态区与界面：\n"
+          + "· 状态区改为系统信息式列表，名称、状态值和说明入口对齐\n"
+          + "· 调整刷新按钮位置、行悬停反馈和页面切换动画，减少突兀感\n"
+          + "· 更新 Hyper-V 与 HVCI 图标；HVCI 开启时显示绿色对勾角标\n"
+          + "· 状态行仍可点击查看各项含义、影响和恢复建议\n\n"
+          + "本版主要改进环境识别、多语言和界面显示，不改变 1.0.2 的核心修改与还原流程。\n\n"
           + "若要了解完整更新内容，请前往 https://github.com/HOSHINO61/DisableVBS\n\n"
           + "若您在使用中遇到任何问题，请前往\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "根据操作提示进行有效反馈。我们会尽快处理您遇到的问题。";
 
         public const string NoteEn =
-            "1.0.2 stable update:\n\n"
-          + "Safety and restore:\n"
-          + "· Export a DeviceGuard registry backup before disable/restore operations\n"
-          + "· Restore-point guidance and a shortcut to create one in the disable flow\n"
-          + "· Menu 5 detects Home/non-Home editions and warns more clearly on non-Home systems\n"
-          + "· Show a clear message when administrator rights are missing\n\n"
-          + "Diagnostics and feedback:\n"
-          + "· Report button copies version, OS, four status values, failure reason and recent log\n"
-          + "· View, copy and save the run log from About; logs now use UTF-8\n"
-          + "· Manual status refresh; failed update checks can be retried with clearer network errors\n"
-          + "· Keep the last 10 operations in a local history\n\n"
-          + "Actions and UI:\n"
-          + "· Menu 4 can turn HVCI (Memory Integrity) off/on alone instead of only opening Settings\n"
-          + "· Click a status tile to learn what it means and its impact\n"
-          + "· Remember the window position\n"
-          + "· Add a Beta update channel switch; the stable channel ignores prereleases\n"
-          + "· Fix confirmation dialogs where long text could push the action buttons out of view\n"
-          + "· Change the license to MITNC-1.0, a source-available license\n\n"
+            "1.0.3 stable update:\n\n"
+          + "Virtual machine and language:\n"
+          + "· Detect common virtual machines at startup and warn that some low-level operations may not take effect\n"
+          + "· Show an environment badge only in a VM; it is hidden on physical machines\n"
+          + "· Add Auto to the language menu, following Windows display language for Simplified Chinese, Traditional Chinese or English\n"
+          + "· Manual language choices are saved; Auto clears the saved choice. The header button always shows 语言/Lang\n\n"
+          + "Status area and UI:\n"
+          + "· Replace status cards with an aligned system-information-style list\n"
+          + "· Refine refresh-button placement, hover feedback and page transitions\n"
+          + "· Update Hyper-V and HVCI icons; HVCI shows a green check badge when enabled\n"
+          + "· Click a status row for its meaning, impact and recovery guidance\n\n"
+          + "This release focuses on environment detection, language handling and UI polish; the core disable/restore workflow is unchanged from 1.0.2.\n\n"
           + "For the full changelog, see https://github.com/HOSHINO61/DisableVBS\n\n"
           + "If you run into any problem, report it at\nhttps://github.com/HOSHINO61/DisableVBS/issues\n"
           + "and follow the instructions there. We will get back to you as soon as possible.";
@@ -293,6 +282,13 @@ namespace DvbWpf
                 "Because of the system security policy, your PIN may need to be reset after disabling VBS. To avoid Microsoft account verification failures, we strongly recommend turning the PIN off temporarily (Settings - Accounts - Sign-in options).";
 
             Exact["检测到待处理变更"] = "Pending changes detected";
+            Exact["自动"] = "Auto";
+            Exact["运行环境"] = "Environment";
+            Exact["实体机"] = "Physical machine";
+            Exact["虚拟机"] = "virtual machine";
+            Exact["部分操作可能无法生效"] = "some operations may not take effect";
+            Exact["检测到虚拟机"] = "Virtual machine detected";
+            Exact["检测到您正在虚拟机内运行本程序，部分操作可能无法生效。"] = "This program is running inside a virtual machine; some operations may not take effect.";
             Exact["还原 VBS 和内存完整性"] = "Restore VBS and Memory Integrity";
             Exact["给系统安装 Hyper-V"] = "Install Hyper-V on this system";
             Exact["重启前请保留你的所有文件，确定要立即重启吗"] = "Save all your files first. Reboot now?";
@@ -434,10 +430,11 @@ namespace DvbWpf
             }
         }
 
-        public static void Reset() { En = false; Hant = false; }
+        public static void Reset() { En = false; Hant = false; Auto = false; }
 
         public static string Load()
         {
+            Reset();
             try
             {
                 using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\DisableVBS"))
@@ -445,10 +442,22 @@ namespace DvbWpf
                     string v = k == null ? null : (string)k.GetValue("Lang");
                     if (v == "en") { En = true; return v; }
                     if (v == "hant") { Hant = true; return v; }
+                    if (v == "zh") return v;
                 }
             }
             catch { }
-            return "zh";
+            // 未保存过手动选择：跟随系统显示语言
+            UseAuto();
+            return "auto";
+        }
+
+        public static void UseAuto()
+        {
+            Reset();
+            Auto = true;
+            string auto = SystemLanguage();
+            if (auto == "en") En = true;
+            else if (auto == "hant") Hant = true;
         }
 
         public static void Save()
@@ -457,10 +466,28 @@ namespace DvbWpf
             {
                 using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\DisableVBS"))
                 {
-                    if (k != null) k.SetValue("Lang", En ? "en" : (Hant ? "hant" : "zh"));
+                    if (k == null) return;
+                    if (Auto) k.DeleteValue("Lang", false);
+                    else k.SetValue("Lang", En ? "en" : (Hant ? "hant" : "zh"));
                 }
             }
             catch { }
+        }
+
+        static string SystemLanguage()
+        {
+            try
+            {
+                string n = (System.Threading.Thread.CurrentThread.CurrentUICulture.Name ?? "").ToLowerInvariant();
+                if (n.Length > 0 && n.StartsWith("zh"))
+                {
+                    if (n.Contains("hant") || n.Contains("-tw") || n.Contains("-hk") || n.Contains("-mo"))
+                        return "hant";
+                    return "zh";
+                }
+                return "en";
+            }
+            catch { return "zh"; }
         }
     }
 
@@ -601,6 +628,17 @@ namespace DvbWpf
             RestoreWindowPos();
             Closed += SaveWindowPos;
             ShowMenu();
+            if (!Simulate) Loaded += delegate { CheckVirtualMachine(); };
+        }
+
+        bool vmChecked;
+        void CheckVirtualMachine()
+        {
+            if (vmChecked) return;
+            vmChecked = true;
+            if (Detect.VirtualMachine().Length == 0) return;
+            MessageBox.Show(this, I18n.T("检测到您正在虚拟机内运行本程序，部分操作可能无法生效。"),
+                I18n.T("检测到虚拟机"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         // ---------- 记住窗口位置（只存 Left/Top；高度随页面内容自适应） ----------
@@ -755,16 +793,27 @@ namespace DvbWpf
             sp.Children.Add(page);
             sp.Children.Add(FooterBar());
             I18n.Apply(sp);
-            // 切语言时的重建不走淡入：分层窗口 + 外阴影逐帧重绘很费，动画会明显顿一下
+            // 切语言时的重建不走动画：分层窗口 + 外阴影逐帧重绘很费，动画会明显顿一下
             if (rebuildMode)
             {
                 sp.Opacity = 1;
                 Content = Shell(sp);
                 return;
             }
+
+            // 不做旧页淡出：透明窗口整页淡出会让文字临时发虚，快速淡入即可
+            ShowPage(sp);
+        }
+
+        void ShowPage(StackPanel sp)
+        {
             sp.Opacity = 0;
             Content = Shell(sp);
-            sp.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(170)));
+            sp.BeginAnimation(UIElement.OpacityProperty,
+                new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(110))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                });
         }
 
         UIElement FooterBar()
@@ -890,7 +939,7 @@ namespace DvbWpf
         {
             var txt = new TextBlock
             {
-                Text = I18n.En ? "EN" : (I18n.Hant ? "繁" : "简"),
+                Text = "语言/Lang",
                 FontFamily = Th.Mono, FontSize = 10.5, FontWeight = FontWeights.Bold,
                 Foreground = Th.Accent, VerticalAlignment = VerticalAlignment.Center
             };
@@ -908,7 +957,7 @@ namespace DvbWpf
 
             var b = new Border
             {
-                Width = 46, Height = 26, CornerRadius = new CornerRadius(7),
+                Width = 80, Height = 26, CornerRadius = new CornerRadius(7),
                 Background = Th.Glass(34, "#FFFFFF"),
                 BorderBrush = Th.Line, BorderThickness = new Thickness(1),
                 Cursor = Cursors.Hand,
@@ -953,7 +1002,8 @@ namespace DvbWpf
             HookClip(card, 10);
             card.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs me) { me.Handled = true; };
 
-            int cur = I18n.En ? 2 : (I18n.Hant ? 1 : 0);
+            int cur = I18n.Auto ? -1 : (I18n.En ? 2 : (I18n.Hant ? 1 : 0));
+            list.Children.Add(LangRow(pop, I18n.En ? "A" : "自", I18n.T("自动"), cur == -1, -1));
             list.Children.Add(LangRow(pop, "简", "简体中文", cur == 0, 0));
             list.Children.Add(LangRow(pop, "繁", "繁體中文", cur == 1, 1));
             list.Children.Add(LangRow(pop, "EN", "English", cur == 2, 2));
@@ -1010,11 +1060,15 @@ namespace DvbWpf
             {
                 me.Handled = true;
                 pop.IsOpen = false;
-                int now = I18n.En ? 2 : (I18n.Hant ? 1 : 0);
+                int now = I18n.Auto ? -1 : (I18n.En ? 2 : (I18n.Hant ? 1 : 0));
                 if (now == mode) return;
-                I18n.Reset();
-                if (mode == 1) I18n.Hant = true;
-                else if (mode == 2) I18n.En = true;
+                if (mode == -1) I18n.UseAuto();
+                else
+                {
+                    I18n.Reset();
+                    if (mode == 1) I18n.Hant = true;
+                    else if (mode == 2) I18n.En = true;
+                }
                 I18n.Save();
                 if (rebuildCurrent != null)
                 {
@@ -1185,71 +1239,286 @@ namespace DvbWpf
             return sp;
         }
 
-        // 状态区标题 + 右侧手动刷新
+        // 状态区标题 + 运行环境 + 右侧手动刷新
         UIElement StatusHeader()
         {
             var g = new Grid { Margin = new Thickness(0, 0, 0, 12) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
             var label = SectionLabel("当前系统状态");
             label.Margin = new Thickness(0);
             Grid.SetColumn(label, 0);
             g.Children.Add(label);
 
-            var refresh = ActionBtn("刷新", false, delegate
+            var env = EnvBadge();
+            if (env != null)
+            {
+                env.Margin = new Thickness(12, 0, 0, 0);
+                Grid.SetColumn(env, 1);
+                g.Children.Add(env);
+            }
+
+            var refreshText = new TextBlock
+            {
+                Text = "刷新", FontFamily = Th.FF, FontSize = 11.5,
+                Foreground = Th.Body, VerticalAlignment = VerticalAlignment.Center
+            };
+            var refresh = new Border
+            {
+                MinWidth = 52, Height = 26, CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(10, 0, 10, 0),
+                Background = Th.Glass(22, "#FFFFFF"),
+                BorderBrush = Th.Line, BorderThickness = new Thickness(1),
+                Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center,
+                Child = refreshText
+            };
+            refresh.MouseEnter += delegate { refresh.Background = Th.Glass(56, "#FFFFFF"); refresh.BorderBrush = Th.LineHi; refreshText.Foreground = Th.Text; };
+            refresh.MouseLeave += delegate { refresh.Background = Th.Glass(22, "#FFFFFF"); refresh.BorderBrush = Th.Line; refreshText.Foreground = Th.Body; };
+            refresh.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs me) { me.Handled = true; };
+            refresh.MouseLeftButtonUp += delegate
             {
                 if (!Simulate && detectStarted && stVbs == null) return;   // 正在读，避免重复起线程
                 stVbs = stHvci = stHvl = stHv = null;
                 detectStarted = false;
                 ShowMenu();
-            }, 76);
-            refresh.Height = 26;
-            refresh.VerticalAlignment = VerticalAlignment.Center;
-            Grid.SetColumn(refresh, 1);
+            };
+            Grid.SetColumn(refresh, 3);
             g.Children.Add(refresh);
             return g;
         }
 
-        // ---------- 状态瓷砖（2×2） ----------
-        Border StatusTile(string name, string value, Brush dot)
+        // 当前运行环境标签：虚拟机时用黄色提示，实体机保持弱化
+        Border EnvBadge()
         {
-            var c = ((SolidColorBrush)dot).Color;
-            var g = new Grid();
-            g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            string vm = Detect.VirtualMachine();
+            bool inVm = vm.Length > 0;
+            if (!inVm) return null;
+            string sep = I18n.En ? ": " : "：";
+            string text = I18n.T("运行环境") + sep + vm + " " + I18n.T("虚拟机");
 
-            var head = new StackPanel { Orientation = Orientation.Horizontal };
-            head.Children.Add(new Border
+            var sp = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            sp.Children.Add(new Border
             {
-                Width = 7, Height = 7, CornerRadius = new CornerRadius(4),
-                Background = dot, VerticalAlignment = VerticalAlignment.Center,
+                Width = 6, Height = 6, CornerRadius = new CornerRadius(3),
+                Background = inVm ? Th.Warn : Th.Muted,
+                VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 7, 0)
             });
-            head.Children.Add(new TextBlock
+            sp.Children.Add(new TextBlock
             {
-                Text = name, FontFamily = Th.FF, FontSize = 11.5, Foreground = Th.Muted,
-                VerticalAlignment = VerticalAlignment.Center
+                Text = text, FontFamily = Th.FF, FontSize = 11.5,
+                Foreground = inVm ? Th.Text : Th.Muted,
+                VerticalAlignment = VerticalAlignment.Center, Tag = ""
             });
-            g.Children.Add(head);
-
-            var v = new TextBlock
-            {
-                Text = value, FontFamily = Th.FF, FontSize = 17, FontWeight = FontWeights.Bold,
-                Foreground = dot, Margin = new Thickness(14, 6, 0, 0),
-                TextTrimming = TextTrimming.CharacterEllipsis
-            };
-            Grid.SetRow(v, 1); g.Children.Add(v);
 
             var b = new Border
             {
-                Height = 78,
-                CornerRadius = new CornerRadius(10),
-                Background = Th.VGrad(Th.With(c, 26), Th.With(c, 10)),
-                BorderBrush = Th.Glass(78, "#93A8C6"),
-                BorderThickness = new Thickness(1),
-                Padding = new Thickness(14, 11, 14, 10),
-                Child = g
+                CornerRadius = new CornerRadius(9),
+                Padding = new Thickness(9, 3, 10, 4),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = sp
             };
+            if (inVm)
+            {
+                b.Background = Th.Glass(22, "#F6C453");
+                b.BorderBrush = Th.Glass(110, "#F6C453");
+                b.BorderThickness = new Thickness(1);
+            }
+            else
+            {
+                b.Background = Th.Glass(24, "#FFFFFF");
+                b.BorderBrush = Th.Line;
+                b.BorderThickness = new Thickness(1);
+            }
             return b;
+        }
+
+        // ---------- 状态行：参考系统信息页，图标 + 名称 + 值 ----------
+        FrameworkElement StatusIcon(int kind, Brush color, bool hvciEnabled = false)
+        {
+            if (kind == 1) return HvciIcon(hvciEnabled);
+            if (kind == 3) return HyperVIcon();
+
+            string glyph;
+            if (kind == 0) glyph = "\uE83D";        // 盾牌：VBS
+            else glyph = "\uEEA3";                  // 虚拟机：Hypervisor 启动类型
+
+            return new TextBlock
+            {
+                Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                FontSize = 20, Foreground = color, Width = 20,
+                TextAlignment = TextAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 12, 0), Tag = ""
+            };
+        }
+
+        // HVCI/内核隔离：26H2 样式为芯片图标，启用时右下角带绿色对勾角标
+        FrameworkElement HvciIcon(bool enabled)
+        {
+            var g = new Grid
+            {
+                Width = 20, Height = 20,
+                Margin = new Thickness(0, 0, 12, 0)
+            };
+            g.Children.Add(new TextBlock
+            {
+                Text = "\uE950", FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                FontSize = 19, Foreground = Th.Accent,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center, Tag = ""
+            });
+
+            if (enabled)
+            {
+                var check = new System.Windows.Shapes.Path
+                {
+                    Data = Geometry.Parse("M1.3 4.1 L3.0 5.7 L6.8 1.7"),
+                    Stroke = Brushes.White,
+                    StrokeThickness = 1.25,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    StrokeLineJoin = PenLineJoin.Round,
+                    Width = 5.6,
+                    Height = 5.6,
+                    Stretch = Stretch.Uniform,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                var badge = new Border
+                {
+                    Width = 9,
+                    Height = 9,
+                    CornerRadius = new CornerRadius(4.5),
+                    Background = Th.Ok,
+                    BorderBrush = Th.Bg,
+                    BorderThickness = new Thickness(1),
+                    Child = check,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    Margin = new Thickness(0, 0, -2, -1),
+                    Tag = ""
+                };
+                g.Children.Add(badge);
+            }
+            return g;
+        }
+
+        // Hyper-V 官方图标（已去除白底，作为内嵌资源编译进 exe）
+        FrameworkElement HyperVIcon()
+        {
+            try
+            {
+                using (var s = System.Reflection.Assembly.GetExecutingAssembly()
+                    .GetManifestResourceStream("DisableVBS.hyperv.png"))
+                {
+                    if (s != null)
+                    {
+                        var bi = new BitmapImage();
+                        bi.BeginInit();
+                        bi.CacheOption = BitmapCacheOption.OnLoad;
+                        bi.StreamSource = s;
+                        bi.EndInit();
+                        bi.Freeze();
+                        var img = new Image
+                        {
+                            Source = bi, Width = 20, Height = 20, Stretch = Stretch.Uniform,
+                            VerticalAlignment = VerticalAlignment.Center,
+                            Margin = new Thickness(0, 0, 12, 0)
+                        };
+                        RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+                        return img;
+                    }
+                }
+            }
+            catch { }
+
+            return new TextBlock
+            {
+                Text = "\uE7F8", FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                FontSize = 20, Foreground = Th.Accent, Width = 20,
+                TextAlignment = TextAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 12, 0), Tag = ""
+            };
+        }
+
+        Border StatusRow(int kind, string name, string value, Brush valueBrush, bool hvciEnabled = false)
+        {
+            var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "StatusLabel" });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var icon = StatusIcon(kind, Th.Accent, hvciEnabled);
+            Grid.SetColumn(icon, 0);
+            g.Children.Add(icon);
+
+            var lab = new TextBlock
+            {
+                Text = name, FontFamily = Th.FF, FontSize = 13, Foreground = Th.Body,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 26, 0)
+            };
+            Grid.SetColumn(lab, 1);
+            g.Children.Add(lab);
+
+            var val = new TextBlock
+            {
+                Text = value, FontFamily = Th.FF, FontSize = 13, FontWeight = FontWeights.SemiBold,
+                Foreground = valueBrush, VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis, Tag = ""
+            };
+            Grid.SetColumn(val, 2);
+            g.Children.Add(val);
+
+            var more = new TextBlock
+            {
+                Text = "\u203A", FontFamily = Th.FF, FontSize = 15, Foreground = Th.Faint,
+                Opacity = 0.75, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(8, -1, 2, 0), Tag = ""
+            };
+            Grid.SetColumn(more, 3);
+            g.Children.Add(more);
+
+            return new Border
+            {
+                Height = 40, CornerRadius = new CornerRadius(7),
+                Padding = new Thickness(8, 0, 8, 0),
+                Background = new SolidColorBrush(Color.FromArgb(0, 255, 255, 255)), Child = g
+            };
+        }
+
+        static string Loc(bool en, bool hant, string zh, string tw, string eng)
+        {
+            return en ? eng : (hant ? tw : zh);
+        }
+
+        string OnOffText(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+            if (raw == "已开启") return Loc(I18n.En, I18n.Hant, "开启", "開啟", "On");
+            if (raw == "已关闭") return Loc(I18n.En, I18n.Hant, "关闭", "關閉", "Off");
+            return I18n.T(raw);
+        }
+
+        string HvlText(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+            if (raw.StartsWith("已禁用")) return Loc(I18n.En, I18n.Hant, "禁用", "停用", "Disabled");
+            if (raw.StartsWith("已启用")) return Loc(I18n.En, I18n.Hant, "自动", "自動", "Auto");
+            return I18n.T(raw);
+        }
+
+        string HvText(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+            if (raw == "已启用") return Loc(I18n.En, I18n.Hant, "启用", "啟用", "Enabled");
+            if (raw == "未启用") return Loc(I18n.En, I18n.Hant, "未启用", "未啟用", "Not enabled");
+            return I18n.T(raw);
         }
 
         const string LoadingText = "正在读取…";
@@ -1302,40 +1571,55 @@ namespace DvbWpf
             Brush c3 = pend ? Th.Muted : Pick(hvl, Th.Warn, Th.Ok);
             Brush c4 = pend ? Th.Muted : Pick(hv, Th.Accent, Th.Muted);
 
-            var grid = new Grid { Height = 170 };
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            var rows = new StackPanel { Margin = new Thickness(-8, 0, -8, 0) };
+            Grid.SetIsSharedSizeScope(rows, true);
 
-            var t1 = StatusTile("VBS（基于虚拟化的安全）", vbs, c1);
-            t1.Margin = new Thickness(0, 0, 7, 7);
-            var t2 = StatusTile("HVCI（内存完整性）", hvci, c2);
-            t2.Margin = new Thickness(7, 0, 0, 7);
-            var t3 = StatusTile("Hypervisor 启动类型", hvl, c3);
-            t3.Margin = new Thickness(0, 7, 7, 0);
-            var t4 = StatusTile("Hyper-V 功能", hv, c4);
-            t4.Margin = new Thickness(7, 7, 0, 0);
+            var r1 = StatusRow(0, "VBS（基于虚拟化的安全）", OnOffText(vbs), c1);
+            var r2 = StatusRow(1, "HVCI（内存完整性）", OnOffText(hvci), c2, hvci == "已开启");
+            var r3 = StatusRow(2, "Hypervisor 启动类型", HvlText(hvl), c3);
+            var r4 = StatusRow(3, "Hyper-V 功能", HvText(hv), c4);
 
-            AttachTileHelp(t1, "VBS（基于虚拟化的安全）",
+            AttachTileHelp(r1, "VBS（基于虚拟化的安全）",
                 "VBS（基于虚拟化的安全）依靠硬件虚拟化隔离敏感系统区域，比如登录凭据和代码完整性校验。关闭它会降低这层隔离保护，但能解决部分模拟器、虚拟机与 Hyper-V 的冲突。");
-            AttachTileHelp(t2, "HVCI（内存完整性）",
+            AttachTileHelp(r2, "HVCI（内存完整性）",
                 "HVCI（内存完整性）会在内核里校验驱动和代码是否合法。它是 VBS 的一部分；关闭后旧驱动、模拟器相关驱动更容易加载，但内核面对恶意驱动时的防护会减弱。");
-            AttachTileHelp(t3, "Hypervisor 启动类型",
+            AttachTileHelp(r3, "Hypervisor 启动类型",
                 "Hypervisor 启动类型决定开机时是否加载 Windows 的虚拟机监控程序（hypervisor）。设为 Off 后，依赖它的 Hyper-V、VBS 都不会在本次启动中运行；设为 Auto 则恢复默认加载。");
-            AttachTileHelp(t4, "Hyper-V 功能",
+            AttachTileHelp(r4, "Hyper-V 功能",
                 "Hyper-V 功能是 Windows 自带的虚拟机组件。未启用表示系统没有安装/开启这套功能；它和 VBS 不是同一个开关，但开启后可能占用虚拟化资源。");
 
-            Grid.SetColumn(t2, 1); Grid.SetRow(t3, 1); Grid.SetColumn(t4, 1); Grid.SetRow(t4, 1);
-            grid.Children.Add(t1); grid.Children.Add(t2); grid.Children.Add(t3); grid.Children.Add(t4);
-            return grid;
+            Border[] items = new Border[] { r1, r2, r3, r4 };
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (i > 0)
+                    rows.Children.Add(new Border { Height = 1, Background = Th.Line, Margin = new Thickness(32, 0, 8, 0) });
+                rows.Children.Add(items[i]);
+            }
+            return rows;
         }
 
-        // 点状态卡片弹出大白话说明
+        void FadeRowBg(Border row, byte alpha, int ms)
+        {
+            var sb = row.Background as SolidColorBrush;
+            if (sb == null || sb.IsFrozen)
+            {
+                sb = new SolidColorBrush(Color.FromArgb(0, 255, 255, 255));
+                row.Background = sb;
+            }
+            sb.BeginAnimation(SolidColorBrush.ColorProperty,
+                new ColorAnimation(Color.FromArgb(alpha, 255, 255, 255), new Duration(TimeSpan.FromMilliseconds(ms)))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                });
+        }
+
+        // 点状态行弹出大白话说明
         void AttachTileHelp(Border tile, string title, string body)
         {
             tile.Cursor = Cursors.Hand;
             tile.ToolTip = I18n.T("点击查看说明");
+            tile.MouseEnter += delegate { FadeRowBg(tile, 18, 70); };
+            tile.MouseLeave += delegate { FadeRowBg(tile, 0, 90); };
             tile.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs me) { me.Handled = true; };
             tile.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs me)
             {
@@ -1528,6 +1812,19 @@ namespace DvbWpf
             StartRun(code);
         }
 
+        void FadeDialogIn(Window d)
+        {
+            d.Opacity = 0;
+            d.Loaded += delegate
+            {
+                d.BeginAnimation(UIElement.OpacityProperty,
+                    new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(110))
+                    {
+                        EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                    });
+            };
+        }
+
         bool Ask(string title, string body, int w, int h)
         {
             return Ask(title, body, w, h, "继续");
@@ -1573,6 +1870,7 @@ namespace DvbWpf
             d.Content = shell;
             d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
             shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            FadeDialogIn(d);
             d.ShowDialog();
             return ok;
         }
@@ -1744,6 +2042,7 @@ namespace DvbWpf
             d.Content = shell;
             d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
             shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            FadeDialogIn(d);
             return d;
         }
 
@@ -1825,6 +2124,7 @@ namespace DvbWpf
             d.Content = shell;
             d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
             shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            FadeDialogIn(d);
             d.ShowDialog();
         }
 
@@ -1948,8 +2248,8 @@ namespace DvbWpf
         void ShowAbout() { BuildAbout().ShowDialog(); }
 
         // 界面显示带括号，tag 用连字符写法 1.0.1-Release261127，两者靠 VerParts 归一化对上
-        const string AppVer = "1.0.2";
-        const string AppDate = "2026-12-21";
+        const string AppVer = "1.0.3";
+        const string AppDate = "2026-12-29";
         const string RepoApi = "https://api.github.com/repos/HOSHINO61/DisableVBS/releases";
         const string RepoReleases = "https://github.com/HOSHINO61/DisableVBS/releases";
 
@@ -2127,6 +2427,8 @@ namespace DvbWpf
             sb.Append("DisableVBS ").Append(AppVer).Append("\n");
             string os = OsInfo();
             if (os.Length > 0) sb.Append(os).Append("\n");
+            string vm = Detect.VirtualMachine();
+            if (vm.Length > 0) sb.Append("VM: ").Append(vm).Append("\n");
             sb.Append("VBS: ").Append(stVbs ?? LoadingText).Append("\n");
             sb.Append("HVCI: ").Append(stHvci ?? LoadingText).Append("\n");
             sb.Append("Hypervisor: ").Append(stHvl ?? LoadingText).Append("\n");
@@ -2275,6 +2577,7 @@ namespace DvbWpf
             d.Content = shell;
             d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
             shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            FadeDialogIn(d);
             d.ShowDialog();
         }
 
@@ -2351,6 +2654,7 @@ namespace DvbWpf
             d.Content = shell;
             d.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.Key == Key.Escape) d.Close(); };
             shell.MouseLeftButtonDown += delegate { try { d.DragMove(); } catch { } };
+            FadeDialogIn(d);
             d.ShowDialog();
             return sel;
         }

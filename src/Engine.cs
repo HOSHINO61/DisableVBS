@@ -193,6 +193,62 @@ namespace DvbWpf
             if (t.Equals("Disabled", StringComparison.OrdinalIgnoreCase)) return "\u672a\u542f\u7528";
             return "\u672a\u77e5";
         }
+
+        static string RegStr(string subkey, string name)
+        {
+            try
+            {
+                using (var k = Registry.LocalMachine.OpenSubKey(subkey))
+                {
+                    if (k == null) return "";
+                    object v = k.GetValue(name);
+                    return v == null ? "" : v.ToString();
+                }
+            }
+            catch { return ""; }
+        }
+
+        // 结合 BIOS/主板字符串和显卡名称判断常见虚拟机；返回虚拟机类型，实体机返回空串。
+        // 不单独依赖 CPUID hypervisor 位（实体机开启 VBS/Hyper-V 也会报告 Microsoft Hv）。
+        public static string VirtualMachine()
+        {
+            string bios = @"HARDWARE\DESCRIPTION\System\BIOS";
+            string sys = @"SYSTEM\CurrentControlSet\Control\SystemInformation";
+            string all = (RegStr(bios, "SystemManufacturer") + " " + RegStr(bios, "SystemProductName") + " "
+                        + RegStr(bios, "BIOSVendor") + " " + RegStr(bios, "BaseBoardManufacturer") + " "
+                        + RegStr(bios, "BaseBoardProduct") + " " + RegStr(sys, "SystemManufacturer") + " "
+                        + RegStr(sys, "SystemProductName")).ToLowerInvariant();
+
+            if (all.Contains("vmware")) return "VMware";
+            if (all.Contains("virtualbox") || all.Contains("innotek")) return "VirtualBox";
+            if (all.Contains("parallels")) return "Parallels";
+            if (all.Contains("qemu") || all.Contains("kvm")) return "QEMU/KVM";
+            if (all.Contains("xen")) return "Xen";
+            if (all.Contains("bochs")) return "Bochs";
+            if (all.Contains("microsoft corporation") && all.Contains("virtual machine")) return "Hyper-V";
+            if (all.Contains("virtual machine") || all.Contains("virtual platform")) return "Virtual Machine";
+
+            try
+            {
+                string cls = @"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}";
+                using (var k = Registry.LocalMachine.OpenSubKey(cls))
+                {
+                    if (k != null)
+                    {
+                        foreach (string n in k.GetSubKeyNames())
+                        {
+                            string d = RegStr(cls + "\\" + n, "DriverDesc").ToLowerInvariant();
+                            if (d.Contains("vmware svga")) return "VMware";
+                            if (d.Contains("virtualbox")) return "VirtualBox";
+                            if (d.Contains("hyper-v video")) return "Hyper-V";
+                            if (d.Contains("qxl") || d.Contains("virtio")) return "QEMU/KVM";
+                        }
+                    }
+                }
+            }
+            catch { }
+            return "";
+        }
     }
 
     class Engine

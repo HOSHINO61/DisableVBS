@@ -8,7 +8,7 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)](https://github.com/HOSHINO61/DisableVBS)
 
-> ⚠️ `1.0.2` 正式版仍会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
+> ⚠️ `1.0.3` 正式版仍会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
 
 > 📦 **仓库说明**：GitHub 为主仓库；[Gitee 仓库](https://gitee.com/HOSHINO6/DisableVBS) 是其国内镜像，`master` 与 GitHub `main` 同步，并同步正式版 Release 附件。Issue 反馈与自动更新检查以 GitHub 为准；旧版命令行脚本保留在 Gitee 的 [`legacy` 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)。
 
@@ -20,9 +20,16 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 ### 下载
 
-- **1.0.2 正式版**：[GitHub 下载](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee 国内镜像](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
+- **1.0.3 正式版**：[GitHub 下载](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.3/DisableVBS_1.0.3.exe) · [Gitee 国内镜像](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.3)
+- 历史正式版 `1.0.2`：[GitHub 下载](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee 镜像](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
 - 历史预发布版 `1.0.2 Beta`：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)（仅 GitHub）
 - 所有版本：[GitHub Releases](https://github.com/HOSHINO61/DisableVBS/releases) · [Gitee Releases](https://gitee.com/HOSHINO6/DisableVBS/releases)
+
+`1.0.3` 的 SHA256：
+
+```text
+F9D20A692586ECAA8167F536DD178AE3E3CE57656BAC948886211005AEE25002
+```
 
 `1.0.2` 的 SHA256：
 
@@ -77,7 +84,30 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 - Hypervisor 启动类型；
 - Hyper-V 功能状态。
 
-点击任意状态卡片，可以查看该项的通俗解释和关闭后的影响。
+点击任意状态行，可以查看该项的通俗解释和关闭后的影响。
+
+### 1.0.3 更新内容
+
+**虚拟机识别**
+
+- 结合 BIOS、主板、系统厂商和显卡信息识别常见虚拟机，不再只依赖 Hypervisor CPUID 位。
+- 检测到 VMware、VirtualBox、Hyper-V、QEMU/KVM 等环境时，启动后提示部分底层操作可能无法生效。
+- 虚拟机环境会在状态区显示环境标签；实体机不显示该标签。
+
+**语言设置**
+
+- 语言菜单新增 **自动 / Auto**，跟随 Windows 显示语言选择简体中文、繁体中文或 English。
+- 手动选择语言时保存设置；选择 Auto 会清除已保存的语言值，避免“自动模式”被固定选择覆盖。
+- 右上角语言入口固定显示 **语言/Lang**，不再随当前语言改变宽度和文案。
+
+**界面调整**
+
+- 状态区由四张卡片改为系统信息式列表，名称、状态值和右侧提示箭头对齐。
+- 调整刷新按钮位置、状态行悬停反馈和页面切换动画。
+- 更新 Hyper-V 与 HVCI 图标；HVCI 开启时显示绿色对勾角标。
+- 状态行仍可点击查看含义、影响和恢复建议。
+
+本版不改变 1.0.2 的核心关闭、还原、备份和日志流程。
 
 ### 1.0.2 更新内容
 
@@ -116,7 +146,7 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 |---|---|
 | ![完成](docs/screenshots/done.png) | ![重启](docs/screenshots/rebooting.png) |
 
-> 上述截图来自较早版本，核心操作流程保持一致；1.0.2 新增的日志、历史、Beta 通道和 HVCI 选项以实际界面为准。
+> 上述截图来自较早版本，核心操作流程保持一致；1.0.3 的状态列表、虚拟机提示和 Auto 语言选项以实际界面为准。
 
 ### 已验证环境
 
@@ -126,12 +156,12 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 |---|---|---|
 | Windows 11 26H2 家庭版 26300.9550 | ✅ 含二次重启不复燃 | ✅ |
 
-`1.0.2` 已完成编译和主要界面流程检查。由于系统级操作与 Windows 版本、OEM 策略和当前补丁状态有关，其他版本的实际结果仍欢迎通过 Issue 反馈。
+`1.0.3` 已完成编译和主要界面流程检查。由于系统级操作与 Windows 版本、OEM 策略和当前补丁状态有关，其他版本的实际结果仍欢迎通过 Issue 反馈。
 
 ### 使用步骤
 
 1. **先创建系统还原点**：`Win + S` 搜索“创建还原点”，选择系统盘并创建还原点。
-2. 从 Releases 下载 `DisableVBS_1.0.2.exe`。
+2. 从 Releases 下载 `DisableVBS_1.0.3.exe`。
 3. 右键以管理员身份运行，或接受启动时的 UAC 提权提示。
 4. 根据界面菜单选择操作；执行前阅读确认窗口中的风险提示。
 5. 完成后按提示重启。
@@ -143,7 +173,8 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 
 - **运行日志**：程序所在目录下的 `DisableVBS_日志.txt`；在关于页另存时默认使用 `DisableVBS_log.txt`。
 - **注册表备份**：执行修改前会在程序目录生成 `DvbBackup_yyyyMMdd-HHmmss.reg`，需要时可双击导入。
-- **用户设置**：保存在当前用户注册表 `HKCU\Software\DisableVBS`，包括语言、窗口位置、Beta 通道和最近操作历史。
+- **用户设置**：保存在当前用户注册表 `HKCU\Software\DisableVBS`，包括窗口位置、Beta 通道和最近操作历史。
+- **界面语言**：默认“自动 / Auto”，跟随系统显示语言自动选择（简体 / 繁体 / English）；右上角可固定选择语言并保存，选回“自动 / Auto”会清除已保存设置并按系统语言重新识别。
 - 操作历史最多保留最近 10 条，不包含完整日志正文。
 
 ### 从源码构建
@@ -151,7 +182,7 @@ A499190BD2BD01EE7C8FCC587599126DC407B6736A0C31497F789E739BAEC1F6
 不需要安装完整 .NET SDK 或 Visual Studio，使用 Windows 自带的 `csc.exe` 即可：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.3.exe
 ```
 
 运行依赖：
@@ -218,7 +249,7 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 1. 加密壳使外部无法审计具体执行内容；
 2. 控制台界面难以清晰展示状态、返回码、日志和恢复入口。
 
-`v1.0.0-Beta` 开始改为源码公开、可自行审计的 C# / WPF 图形界面。`1.0.2` 在此基础上补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道。
+`v1.0.0-Beta` 开始改为源码公开、可自行审计的 C# / WPF 图形界面。`1.0.2` 补充了备份、诊断、日志、历史、HVCI 独立开关和 Beta 更新通道；`1.0.3` 在此基础上改进虚拟机识别、自动语言和状态区界面。
 
 旧命令行版本已停止维护，仅作为历史版本保留在 Gitee 仓库的 [legacy 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)（以及 `2610`、`2610V2` 标签）。原版 bat 到 C# 的步骤对照见 [docs/bat-to-csharp-对照表.md](docs/bat-to-csharp-对照表.md)。
 
@@ -255,17 +286,35 @@ DisableVBS is a WPF GUI for turning Windows VBS and Memory Integrity (HVCI) off 
 
 ### Download
 
-- **1.0.2 stable**: [GitHub download](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee mirror](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
+- **1.0.3 stable**: [GitHub download](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.3/DisableVBS_1.0.3.exe) · [Gitee mirror](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.3)
+- Previous stable `1.0.2`: [GitHub download](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee mirror](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
 - Previous 1.0.2 Beta prerelease: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe) (GitHub only)
 - [GitHub Releases](https://github.com/HOSHINO61/DisableVBS/releases) · [Gitee Releases](https://gitee.com/HOSHINO6/DisableVBS/releases)
 
-SHA256:
+SHA256 for `1.0.3`:
+
+```text
+F9D20A692586ECAA8167F536DD178AE3E3CE57656BAC948886211005AEE25002
+```
+
+SHA256 for `1.0.2`:
 
 ```text
 002A5274562B899B109B6A9F0799EEED5EEC5D8D0CE9B14BA731880B202CB678
 ```
 
 The executable is not code-signed, so Windows may show a SmartScreen prompt on first run.
+
+### Highlights in 1.0.3
+
+- Detect common virtual machines from BIOS, system manufacturer and GPU information, without relying only on the hypervisor CPUID bit.
+- Warn at startup when running in a VM; an environment badge is shown only in VMs and hidden on physical machines.
+- Add an **Auto** language option that follows Windows display language. Manual choices are saved, while Auto clears the saved language value.
+- Keep the header language button fixed as **语言/Lang**.
+- Replace the status cards with an aligned system-information-style list.
+- Refine refresh-button placement, hover feedback and page transitions.
+- Update Hyper-V and HVCI icons; HVCI shows a green check badge when enabled.
+- Keep the 1.0.2 disable, restore, backup and logging workflow unchanged.
 
 ### Highlights in 1.0.2
 
@@ -295,7 +344,7 @@ The executable is not code-signed, so Windows may show a SmartScreen prompt on f
 No full .NET SDK or Visual Studio is required:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.2.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Out DisableVBS_1.0.3.exe
 ```
 
 If the output executable is running, the build script writes to a `_2` or `_3` suffixed file instead.
