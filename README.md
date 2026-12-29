@@ -10,7 +10,7 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 > ⚠️ `1.0.2` 正式版仍会修改注册表、启动配置、Windows 可选功能和 EFI 引导项。操作前请先创建系统还原点。
 
-> 📦 **仓库说明**：GitHub 为主仓库；[Gitee 仓库](https://gitee.com/HOSHINO6/DisableVBS) 是其国内镜像，`master` 与 GitHub `main` 同步。安装包发布、Issue 反馈与更新检查以 GitHub 为准；旧版命令行脚本保留在 Gitee 的 [`legacy` 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)。
+> 📦 **仓库说明**：GitHub 为主仓库；[Gitee 仓库](https://gitee.com/HOSHINO6/DisableVBS) 是其国内镜像，`master` 与 GitHub `main` 同步，并同步正式版 Release 附件。Issue 反馈与自动更新检查以 GitHub 为准；旧版命令行脚本保留在 Gitee 的 [`legacy` 分支](https://gitee.com/HOSHINO6/DisableVBS/tree/legacy)。
 
 [中文说明](#中文) · [English](#english)
 
@@ -20,9 +20,9 @@ A Windows GUI tool to disable or restore **Virtualization-Based Security (VBS)**
 
 ### 下载
 
-- **1.0.2 正式版**：[DisableVBS_1.0.2.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe)
-- 历史预发布版 `1.0.2 Beta`：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
-- 所有版本：[Releases 页面](https://github.com/HOSHINO61/DisableVBS/releases)
+- **1.0.2 正式版**：[GitHub 下载](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee 国内镜像](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
+- 历史预发布版 `1.0.2 Beta`：[DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)（仅 GitHub）
+- 所有版本：[GitHub Releases](https://github.com/HOSHINO61/DisableVBS/releases) · [Gitee Releases](https://gitee.com/HOSHINO6/DisableVBS/releases)
 
 `1.0.2` 的 SHA256：
 
@@ -251,13 +251,13 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 
 DisableVBS is a WPF GUI for turning Windows VBS and Memory Integrity (HVCI) off or back on. It also exposes Hyper-V installation, read-only diagnostics, HVCI-only switching, registry backup, logs and local operation history.
 
-> 📦 **Repository note**: GitHub is the primary repository. The [Gitee repository](https://gitee.com/HOSHINO6/DisableVBS) is a China mirror of `main`; releases, update checks and issue tracking live on GitHub. The legacy command-line script is kept on the `legacy` branch there.
+> 📦 **Repository note**: GitHub is the primary repository. The [Gitee repository](https://gitee.com/HOSHINO6/DisableVBS) is a China mirror of `main` and mirrors the stable release assets. Issue tracking and update checks live on GitHub. The legacy command-line script is kept on the `legacy` branch there.
 
 ### Download
 
-- **1.0.2 stable**: [DisableVBS_1.0.2.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe)
-- Previous 1.0.2 Beta prerelease: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe)
-- [All releases](https://github.com/HOSHINO61/DisableVBS/releases)
+- **1.0.2 stable**: [GitHub download](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2/DisableVBS_1.0.2.exe) · [Gitee mirror](https://gitee.com/HOSHINO6/DisableVBS/releases/tag/1.0.2)
+- Previous 1.0.2 Beta prerelease: [DisableVBS_1.0.2-Beta.exe](https://github.com/HOSHINO61/DisableVBS/releases/download/1.0.2-Beta/DisableVBS_1.0.2-Beta.exe) (GitHub only)
+- [GitHub Releases](https://github.com/HOSHINO61/DisableVBS/releases) · [Gitee Releases](https://gitee.com/HOSHINO6/DisableVBS/releases)
 
 SHA256:
 
