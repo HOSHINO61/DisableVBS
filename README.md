@@ -274,7 +274,7 @@ Beta 通道默认关闭。进入“关于”页面打开 **Beta 更新通道** �
 
 本项目采用 **MITNC-1.0（MIT + NO CLAUDE）**。除 [LICENSE](LICENSE) 明确排除的 Anthropic, PBC 及其关联方、代理人、爬虫、训练/评测系统和相关产品外，其他个人与组织按 MIT 风格条款获得使用、复制、修改、合并、发布、分发、再许可和销售授权。
 
-由于该许可证限制特定组织，它属于 **source-available（源代码可用）** 许可，不是 OSI 定义下的标准开源许可证；GitHub 可能将其识别为 Other / 自定义许可证。完整条款见 [LICENSE](LICENSE)。
+由于该许可证限制特定组织，它属于 **source-available（源代码可用）** 许可，不是 OSI 定义下的标准开源许可证；各代码托管平台可能将其识别为 Other、自定义或未知许可证。完整条款见 [LICENSE](LICENSE)。
 
 ---
 
@@ -357,4 +357,4 @@ To restore, run the tool as administrator and choose menu item `2`, use a system
 
 ### License
 
-Licensed under **MITNC-1.0 (MIT + NO CLAUDE)**. This is a source-available custom license rather than an OSI open-source license; see [LICENSE](LICENSE) for the excluded-party terms.
+Licensed under **MITNC-1.0 (MIT + NO CLAUDE)**. This is a source-available custom license rather than an OSI open-source license; code-hosting platforms may classify it as Other, custom, or unknown. See [LICENSE](LICENSE) for the excluded-party terms.
